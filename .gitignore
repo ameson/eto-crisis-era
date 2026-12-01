@@ -5,3 +5,5 @@ src/game.before-wallfacer.html
 .chrome-profile/
 .DS_Store
 Thumbs.db
+.deploy/
+.wrangler/
