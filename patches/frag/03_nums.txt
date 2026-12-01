@@ -1,0 +1,6 @@
+n-=this.has('survivor_distributed')?4:0;if(s.wallfacer==='stars')n*=1.5;else if(s.wallfacer==='silence')n*=.4;return n;}
+let _in=n*(this.state.day<this.state.purgeUntil?.75:1);if(this.state.wallfacer==='silence')_in*=.65;return _in;}
+else if(r.kind==='vault')n*=.35;if(this.state.wallfacer==='sacrifice')n*=1.25;return n;}
+if(this.has('isolation2'))work*=.8;if(s.wallfacer==='infiltrate')work*=.5;return work/s.counterTotal*100;}
+const wfm=s.wallfacer==='stars'?1.4:1;return Math.min(100-r.influence,Math.max(.04,n*wfm));}
+s.sophon=clamp(s.sophon+(sr*1.6+.05-(sr<.15?.65:0))*(s.wallfacer==='infiltrate'?1.35:1),0,100);

@@ -1,9 +1,9 @@
 param([string]$Js,[string]$Shot,[switch]$Start,[switch]$Stop,[switch]$Reload)
 $ErrorActionPreference = 'Stop'
 $chrome = "C:\Users\ameso\AppData\Local\Google\Chrome\Application\chrome.exe"
-$dir = "C:\Users\ameso\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.sessions\38457685709363458\agents\m_0cwGze4NWqn\eto"
-$profile = Join-Path $dir "profile2"
-$url = "file:///C:/Users/ameso/AppData/Local/Doubao/User%20Data/Default/.doubao/agent_mode/workspace/.sessions/38457685709363458/agents/m_0cwGze4NWqn/eto/index-v2.html"
+$dir = "D:\Projects\ETO-Crisis-Era"
+$profile = Join-Path $dir ".chrome-profile"
+$url = "file:///D:/Projects/ETO-Crisis-Era/src/game.html"
 function Get-Target {
   $targets = Invoke-RestMethod "http://127.0.0.1:9223/json"
   $targets | Where-Object { $_.type -eq 'page' -and $_.url -like 'file:*' } | Select-Object -First 1
@@ -14,7 +14,7 @@ if ($Stop) {
 }
 if ($Start) {
   New-Item -ItemType Directory -Force -Path $profile | Out-Null
-  $argsList = @("--headless=new","--disable-gpu","--hide-scrollbars","--no-first-run","--remote-debugging-port=9223","--user-data-dir=`"$profile`"","--window-size=1600,1000",$url)
+  $argsList = @("--headless=new","--disable-gpu","--hide-scrollbars","--no-first-run","--disable-background-timer-throttling","--disable-backgrounding-occluded-windows","--disable-renderer-backgrounding","--disable-features=CalculateNativeWinOcclusion","--remote-debugging-port=9223","--user-data-dir=`"$profile`"","--window-size=1600,1000",$url)
   Start-Process -FilePath $chrome -ArgumentList $argsList | Out-Null
   Start-Sleep -Seconds 9
   "started"

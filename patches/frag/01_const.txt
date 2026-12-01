@@ -1,0 +1,6 @@
+const WALLFACERS=[
+ {id:'stars',name:'面壁·群星',desc:'联络网传播 +40%，暴露 +50%。用更大的网络换更快的扩散。'},
+ {id:'silence',name:'面壁·静默',desc:'暴露 −60%，收入 −35%。藏得越深，能动用的资源越少。'},
+ {id:'sacrifice',name:'面壁·献祭',desc:'支部贡献 +25%，但每次新建支部纯度 −3。'},
+ {id:'infiltrate',name:'面壁·渗透',desc:'调查推进 −50%，智子监视增速 +35%。'}
+];

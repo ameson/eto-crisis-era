@@ -1,5 +1,7 @@
 *.log
 node_modules/
-js/m*.js
+src/js/
+src/game.before-wallfacer.html
+.chrome-profile/
 .DS_Store
 Thumbs.db

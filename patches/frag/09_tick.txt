@@ -1,0 +1,3 @@
+this.purityDrift();
+if(!s.ended&&s.started&&!s.wallPicked&&s.day>=2){s.wallPicked=true;const wEv=this.makeEvent('wallfacer_pick',s.selected);if(wEv){s.pendingEvent=wEv;return this.result(true,'面壁者计划启动。',{event:wEv});}}
+if(!s.ended&&s.started&&s.wallfacer&&!s.wallBroken){s.wallBreak=clamp((s.wallBreak||0)+this.wallTrace(),0,100);if(s.wallBreak>=100){const prev=s.wallfacer;s.wallBroken=true;s.wallBreak=65;s.wallBreakHits=(s.wallBreakHits||0)+1;s.wallfacer=null;s.purity=clamp(s.purity-20,35,100);s.protocol=Math.max(0,s.protocol-6);const wn=(WALLFACERS.find(w=>w.id===prev)||{}).name||prev;this.log('破壁人完成推理，面壁战略「'+wn+'」失效。','event');const bEv=this.makeEvent('wall_break',s.selected);if(bEv){s.pendingEvent=bEv;return this.result(true,'破壁人出现。',{event:bEv});}}}

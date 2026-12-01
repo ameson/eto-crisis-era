@@ -1,0 +1,1 @@
+wallfacer:null,wallBreak:0,wallBreakHits:0,wallPicked:false,wallBroken:false,wallBait:0,

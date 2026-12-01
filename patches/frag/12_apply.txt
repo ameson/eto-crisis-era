@@ -1,0 +1,1 @@
+else if(type==='sophon')s.sophon=clamp(s.sophon+n,0,100);else if(type==='wall')s.wallfacer=n;else if(type==='wallReset')s.wallBreak=n;

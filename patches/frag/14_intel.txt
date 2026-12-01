@@ -1,0 +1,1 @@
+['智子监视',`${(state.sophon||0).toFixed(0)} / 80`],['面壁战略',state.wallfacer?((WALLFACERS.find(w=>w.id===state.wallfacer)||{}).name||'—'):state.wallBroken?'已被破壁':'尚未选定'],['破壁推演',state.wallfacer?`${(state.wallBreak||0).toFixed(0)} / 100`:'—']];
