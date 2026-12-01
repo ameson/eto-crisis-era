@@ -3020,7 +3020,7 @@ function mergeEastAsiaSave(s){
 }
 const clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n));
 const finite=n=>typeof n==='number'&&Number.isFinite(n);
-const DISCOVERY_THRESHOLD=120;
+const DISCOVERY_THRESHOLD=200;
 const ACTION_CARDS=[{id:'miracle',name:'宇宙闪烁',cost:18,cd:40,desc:'全网影响 +6，暴露 +7，智子监视 +8。'},
 {id:'flip',name:'策反调查员',cost:22,cd:34,desc:'联合调查 −9，暴露 −5。'},
 {id:'relocate',name:'紧急转移',cost:12,cd:28,desc:'恢复一个被摧毁的支部；若无则新建一处联络站，纯度 +4。'},
@@ -3059,24 +3059,24 @@ add('reshuffle3','组织重编Ⅲ',40,'调查所需总工作量再 +25%；最后
 add('funding1','私人资助Ⅰ',10,'富裕地区支部收入 +25%；每日基础资源 +0.15。','diamond','org',[],100,470);
 add('funding2','伊文斯资助',18,'所有支部收入 +20%；富裕地区联络网增长 +15%。','diamond','org',['funding1'],330,470);
 // The third page is a distinct six-node faction tree, not a renamed universal bar.
-add('arrival_sin','人类原罪论',12,'降临派目标贡献 +15%；暴露 +4。','book','sophon',[],100,170,'arrival');
-add('arrival_doubt','物理学不存在了',18,'开始科技封锁；阶段上限35%。科研地区封锁贡献 +25%。','atom','sophon',['arrival_sin'],330,170,'arrival');
-add('arrival_sophon','智子干预',24,'封锁进度35%解锁；阶段上限提高到70%，封锁贡献 +20%，暴露 +4。','signal','sophon',['arrival_doubt'],560,170,'arrival');
-add('arrival_discipline','组织纪律',12,'降临派基础暴露惩罚降低4点；联络网增长 −5%。','shield','sophon',[],100,370,'arrival');
-add('arrival_projection','幽灵倒计时',22,'配合倒计时投影：立即推进目标6%（受阶段上限约束）；后续贡献 +10%，调查工作量 +5。','eye','sophon',['arrival_discipline'],330,370,'arrival');
-add('arrival_total','科学封锁',34,'两条路线合流：目标进度70%解锁；开放最后阶段；目标产出 +20%，暴露 +8。','atom','sophon',['arrival_sophon','arrival_projection'],790,270,'arrival');
-add('rescue_archive','三体文明史',12,'完成研究准备：所有支部三体问题研究贡献 +15%。','book','sophon',[],100,170,'rescue');
-add('rescue_group','魏成的研究',18,'开始三体问题研究；阶段上限35%。科研地区研究贡献 +25%。','atom','sophon',['rescue_archive'],330,170,'rescue');
-add('rescue_compute','巨型计算机',24,'研究进度35%解锁；阶段上限提高到70%，研究贡献 +20%。','diamond','sophon',['rescue_group'],560,170,'rescue');
-add('rescue_faith','救主信仰',12,'科研地区联络网增长 +15%；整体暴露 −3。','globe','sophon',[],100,370,'rescue');
-add('rescue_plan','三体问题研究',22,'立即推进研究6%（受阶段上限约束）；后续贡献 +10%。此为游戏原创研究项目。','shield','sophon',['rescue_faith'],330,370,'rescue');
-add('rescue_delivery','向主传送成果',28,'两条路线合流：目标进度70%解锁；开放最后阶段；目标产出 +20%。完成的是本阶段研究。','signal','sophon',['rescue_compute','rescue_plan'],790,270,'rescue');
-add('survivor_mutual','为主效力',12,'向三体提供情报，开始积攒庇护筹码；上限35%。支部收入 +15%，筹码积累 +10%。','signal','sophon',[],100,170,'survivor');
-add('survivor_distributed','秘密支部',18,'支部建立门槛 −3%；整体暴露 −4。','branch','sophon',['survivor_mutual'],330,170,'survivor');
-add('survivor_autonomy','长期潜伏',24,'庇护筹码35%解锁；上限提高到70%，筹码积累 +25%，每日招募 +10%。','globe','sophon',['survivor_distributed'],560,170,'survivor');
-add('survivor_transfer','隐蔽转移',12,'事件造成的联络网损失 −40%；强化地区时额外增加4%联络网进度。','signal','sophon',[],100,370,'survivor');
-add('survivor_service','秘密呈报',22,'向三体呈报关键情报。庇护筹码立即增加6%（受阶段上限约束）；后续筹码积累 +15%，暴露 +3。','diamond','sophon',['survivor_transfer'],330,370,'survivor');
-add('survivor_legacy','争取庇护',34,'庇护筹码70%解锁；上限提高到100%，筹码积累 +20%。筹码只代表争取庇护的机会。','book','sophon',['survivor_autonomy','survivor_service'],790,270,'survivor');
+add('arrival_sin','人类原罪论',9,'降临派目标贡献 +15%；暴露 +4。','book','sophon',[],100,170,'arrival');
+add('arrival_doubt','物理学不存在了',14,'开始科技封锁；阶段上限35%。科研地区封锁贡献 +25%。','atom','sophon',['arrival_sin'],330,170,'arrival');
+add('arrival_sophon','智子干预',18,'封锁进度35%解锁；阶段上限提高到70%，封锁贡献 +20%，暴露 +4。','signal','sophon',['arrival_doubt'],560,170,'arrival');
+add('arrival_discipline','组织纪律',9,'降临派基础暴露惩罚降低4点；联络网增长 −5%。','shield','sophon',[],100,370,'arrival');
+add('arrival_projection','幽灵倒计时',16,'配合倒计时投影：立即推进目标6%（受阶段上限约束）；后续贡献 +10%，调查工作量 +5。','eye','sophon',['arrival_discipline'],330,370,'arrival');
+add('arrival_total','科学封锁',22,'两条路线合流：目标进度70%解锁；开放最后阶段；目标产出 +20%，暴露 +8。','atom','sophon',['arrival_sophon','arrival_projection'],790,270,'arrival');
+add('rescue_archive','三体文明史',9,'完成研究准备：所有支部三体问题研究贡献 +15%。','book','sophon',[],100,170,'rescue');
+add('rescue_group','魏成的研究',14,'开始三体问题研究；阶段上限35%。科研地区研究贡献 +25%。','atom','sophon',['rescue_archive'],330,170,'rescue');
+add('rescue_compute','巨型计算机',18,'研究进度35%解锁；阶段上限提高到70%，研究贡献 +20%。','diamond','sophon',['rescue_group'],560,170,'rescue');
+add('rescue_faith','救主信仰',9,'科研地区联络网增长 +15%；整体暴露 −3。','globe','sophon',[],100,370,'rescue');
+add('rescue_plan','三体问题研究',16,'立即推进研究6%（受阶段上限约束）；后续贡献 +10%。此为游戏原创研究项目。','shield','sophon',['rescue_faith'],330,370,'rescue');
+add('rescue_delivery','向主传送成果',22,'两条路线合流：目标进度70%解锁；开放最后阶段；目标产出 +20%。完成的是本阶段研究。','signal','sophon',['rescue_compute','rescue_plan'],790,270,'rescue');
+add('survivor_mutual','为主效力',9,'向三体提供情报，开始积攒庇护筹码；上限35%。支部收入 +15%，筹码积累 +10%。','signal','sophon',[],100,170,'survivor');
+add('survivor_distributed','秘密支部',14,'支部建立门槛 −3%；整体暴露 −4。','branch','sophon',['survivor_mutual'],330,170,'survivor');
+add('survivor_autonomy','长期潜伏',18,'庇护筹码35%解锁；上限提高到70%，筹码积累 +25%，每日招募 +10%。','globe','sophon',['survivor_distributed'],560,170,'survivor');
+add('survivor_transfer','隐蔽转移',9,'事件造成的联络网损失 −40%；强化地区时额外增加4%联络网进度。','signal','sophon',[],100,370,'survivor');
+add('survivor_service','秘密呈报',16,'向三体呈报关键情报。庇护筹码立即增加6%（受阶段上限约束）；后续筹码积累 +15%，暴露 +3。','diamond','sophon',['survivor_transfer'],330,370,'survivor');
+add('survivor_legacy','争取庇护',22,'庇护筹码70%解锁；上限提高到100%，筹码积累 +20%。筹码只代表争取庇护的机会。','book','sophon',['survivor_autonomy','survivor_service'],790,270,'survivor');
 const SKILL_BY_ID=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
 const OPERATIONS={
  arrival:{start:'arrival_doubt',expand:'arrival_sophon',finish:'arrival_total'},
@@ -3133,14 +3133,14 @@ class Game{
  exposureRaw(){const s=this.state;if(!s.started)return 0;let n=7+this.activeIds().length*1.4+REGIONS.reduce((v,r)=>v+s.regions[r.id].influence*r.security*.021,0)+s.exposureMod-Math.min(4,Members.summary(this).counts.liaisons*.02)+(s.faction==='arrival'?6:0);n+=this.activeIds().filter(id=>s.regions[id].kind==='lab').length*1.2;n-=this.has('quiet1')?6:0;n-=this.has('quiet2')?7:0;n-=this.has('arrival_discipline')?4:0;n-=this.has('rescue_faith')?3:0;n-=this.has('survivor_distributed')?4:0;return n;}
  exposure(){return clamp(this.exposureRaw());}
  regionRisk(id){const r=REGION_BY_ID[id];if(!r)return 0;return clamp((this.exposure()*.6+this.state.regions[id].influence*.35+8)*r.security);}
- income(){if(!this.state.started)return 0;let n=.70+(this.has('funding1')?.15:0);for(const id of this.activeIds()){if(!this.memberCount(id))continue;const r=REGION_BY_ID[id];let v=.32*(.5+r.wealth*.5)*(.7+Math.min(.9,this.state.regions[id].members.patrons*.02))*(this.state.regions[id].kind==='hub'?.8:1)*(this.state.faction==='survivor'?1.25:1);if(this.has('funding1')&&r.wealth>=1.4)v*=1.25;if(this.has('funding2'))v*=1.2;if(this.has('gentle')&&r.community>1.3)v*=1.15;if(this.has('survivor_mutual'))v*=1.15;if(this.state.regions[id].kind==='vault')v+=.45;n+=v;}let _in=n*(this.state.day<this.state.purgeUntil?.75:1);return _in;}
- discoveryRate(){const s=this.state;if(!s.started||s.ended||s.discoveredDay!==null)return 0;return Math.max(0,this.exposure()-4)+s.protocol*.08;}
+ income(){if(!this.state.started)return 0;let n=1.30+(this.has('funding1')?.15:0);for(const id of this.activeIds()){if(!this.memberCount(id))continue;const r=REGION_BY_ID[id];let v=.45*(.5+r.wealth*.5)*(.7+Math.min(.9,this.state.regions[id].members.patrons*.02))*(this.state.regions[id].kind==='hub'?.8:1)*(this.state.faction==='survivor'?1.25:1);if(this.has('funding1')&&r.wealth>=1.4)v*=1.25;if(this.has('funding2'))v*=1.2;if(this.has('gentle')&&r.community>1.3)v*=1.15;if(this.has('survivor_mutual'))v*=1.15;if(this.state.regions[id].kind==='vault')v+=.45;n+=v;}let _in=n*(this.state.day<this.state.purgeUntil?.75:1);return _in;}
+ discoveryRate(){const s=this.state;if(!s.started||s.ended||s.discoveredDay!==null)return 0;return Math.max(0,this.exposure()-6)+s.protocol*.05;}
  discover(){const s=this.state;if(s.discoveredDay!==null)return;s.discoveredDay=s.day;s.discoveryWork=DISCOVERY_THRESHOLD;this.log('分散线索已关联到组织。联合调查开始，低调活动仍可减轻后续压力。','event');}
- counterRate(){const s=this.state;if(!s.started||s.ended||s.discoveredDay===null)return 0;let work=(.098+this.exposure()*.010+s.protocol*.0025)*(1+Math.max(0,s.day-s.discoveredDay)*.0075)*(s.investigationBoost?1.25:1);if(this.has('isolation1'))work*=.8;if(this.has('isolation2'))work*=.8;return work/s.counterTotal*100;}
+ counterRate(){const s=this.state;if(!s.started||s.ended||s.discoveredDay===null)return 0;let work=(.065+this.exposure()*.010+s.protocol*.0025)*(1+Math.max(0,s.day-s.discoveredDay)*.0075)*(s.investigationBoost?1.25:1);if(this.has('isolation1'))work*=.8;if(this.has('isolation2'))work*=.8;return work/s.counterTotal*100;}
  contactMultiplier(id){const s=this.state,m=REGION_BY_ID[id];let n=1;if(this.has('culture')&&m.wealth>1)n*=1+Math.max(0,m.wealth-1)*.35;if(this.state.day<this.state.slowUntil)n*=.35;if(s.regions[id]&&s.regions[id].kind==='hub')n*=1.35;if(this.has('eco')&&m.community>1.3)n*=1.2;if(this.has('species'))n*=1.1;if(this.has('agriculture')&&m.community>1.3)n*=1.2;if(this.has('frontiers')&&m.research>=1.4)n*=1.2;if(this.has('campus')&&m.research>=1.4)n*=1.2;if(this.has('game'))n*=1.1;if(this.has('local'))n*=1.12;if(this.has('culture')&&m.wealth<1)n*=1.2;if(this.has('cross'))n*=1.2;if(this.has('funding2')&&m.wealth>=1.4)n*=1.15;if(this.has('quiet1'))n*=.95;if(this.has('quiet2'))n*=.95;if(this.has('arrival_discipline'))n*=.95;if(s.faction==='rescue'&&m.research>=1.4)n*=1.15;if(this.has('rescue_faith')&&m.research>=1.4)n*=1.15;if(s.day<s.slowUntil)n*=.5;return n;}
  influenceRate(id){const s=this.state,r=s.regions[id],m=REGION_BY_ID[id];if(!r||r.influence<=0||r.influence>=100)return 0;const p=r.influence/100,n=.83*m.growth*(.32+3.6*p)*(1-p)/(1+Math.max(0,m.wealth-1)*.35)*this.contactMultiplier(id);return Math.min(100-r.influence,Math.max(.04,n));}
  regionWeight(id){const r=REGION_BY_ID[id];if(!r)return 0;return this.state.faction==='arrival'?(r.research*.85+r.wealth*.15)*(r.research>=1.4?1.2:1):this.state.faction==='rescue'?r.research*.85+r.wealth*.15:r.community*.8+r.wealth*.2;}
- regionContribution(id){const r=this.state.regions[id],m=REGION_BY_ID[id];if(!r||!r.active||!this.memberCount(id)||!this.operationStarted())return 0;let n=.0098*Math.sqrt(Members.effective(this,id))*Math.sqrt(this.regionWeight(id));if(this.state.faction==='rescue'){n*=.9;if(id==='cn'&&this.has('rescue_group'))n+=this.has('rescue_compute')?.045:.025;}if(this.has('pastoral')&&m.community>1.3)n*=1.15;if(this.has('empathy'))n*=1.12;if(this.has('cross'))n*=1.15;if(this.has('arrival_sin'))n*=1.15;if(this.has('arrival_doubt')&&m.research>=1.4)n*=1.25;if(this.has('arrival_sophon'))n*=1.2;if(this.has('arrival_projection'))n*=1.1;if(this.has('rescue_archive'))n*=1.15;if(this.has('rescue_group')&&m.research>=1.4)n*=1.25;if(this.has('rescue_compute'))n*=1.2;if(this.has('rescue_plan'))n*=1.1;if(this.has('survivor_mutual'))n*=1.1;if(this.has('survivor_autonomy'))n*=1.25;if(this.has('survivor_service'))n*=1.15;if(this.has(this.faction().terminalSkill))n*=1.2;if(this.state.day<this.state.purgeUntil)n*=.75;if(this.state.day<this.state.researchBonusUntil)n*=1.2;n*=(.55+.45*this.state.purity/100);if(r.kind==='lab')n*=1.5;else if(r.kind==='vault')n*=.35;return n;}
+ regionContribution(id){const r=this.state.regions[id],m=REGION_BY_ID[id];if(!r||!r.active||!this.memberCount(id)||!this.operationStarted())return 0;let n=.014*Math.sqrt(Members.effective(this,id))*Math.sqrt(this.regionWeight(id));if(this.state.faction==='rescue'){n*=.9;if(id==='cn'&&this.has('rescue_group'))n+=this.has('rescue_compute')?.045:.025;}if(this.has('pastoral')&&m.community>1.3)n*=1.15;if(this.has('empathy'))n*=1.12;if(this.has('cross'))n*=1.15;if(this.has('arrival_sin'))n*=1.15;if(this.has('arrival_doubt')&&m.research>=1.4)n*=1.25;if(this.has('arrival_sophon'))n*=1.2;if(this.has('arrival_projection'))n*=1.1;if(this.has('rescue_archive'))n*=1.15;if(this.has('rescue_group')&&m.research>=1.4)n*=1.25;if(this.has('rescue_compute'))n*=1.2;if(this.has('rescue_plan'))n*=1.1;if(this.has('survivor_mutual'))n*=1.1;if(this.has('survivor_autonomy'))n*=1.25;if(this.has('survivor_service'))n*=1.15;if(this.has(this.faction().terminalSkill))n*=1.2;if(this.state.day<this.state.purgeUntil)n*=.75;if(this.state.day<this.state.researchBonusUntil)n*=1.2;n*=(.55+.45*this.state.purity/100);if(r.kind==='lab')n*=1.5;else if(r.kind==='vault')n*=.35;return n;}
  progressCap(){return this.stage().limit;}
  progressRate(){if(!this.state.started||this.state.ended||this.state.protocol>=this.progressCap()-1e-7)return 0;return Math.min(this.progressCap()-this.state.protocol,this.activeIds().reduce((n,id)=>n+this.regionContribution(id),0));}
  advance(n){if(!this.operationStarted()||!this.activeIds().some(id=>this.memberCount(id)>0))return;const s=this.state;if(s.protocol<this.progressCap())s.protocol=Math.min(this.progressCap(),s.protocol+n);}
@@ -3150,9 +3150,9 @@ class Game{
  changeInfluence(id,n,event=true){const r=this.state.regions[id];if(!r)return;if(n<0&&event&&this.has('survivor_transfer'))n*=.6;if(n<0&&event&&r.influence>0)Members.lose(r,Math.min(.5,-n/r.influence*.5));r.influence=clamp(r.influence+n,r.influence>0?.1:0,100);this.refresh();}
  emit(from,to,channel){const s=this.state;if(!from||from===to||!REGION_BY_ID[from]||!REGION_BY_ID[to])return;s.transmissions.push({id:s.nextTransmissionId++,from,to,channel,day:s.day});s.transmissions=s.transmissions.slice(-40);}
  start(id){const s=this.state;if(s.started||!REGION_BY_ID[id])return this.result(false,'起始地区无效，或行动已经开始。');s.selected=id;s.started=true;s.paused=false;s.regions[id].influence=20;Members.add(this,id,24);this.log(`${REGION_BY_ID[id].name}建立第一处联系。`);this.recordTimeline();return this.result(true,'已联系到第一批同志。建立支部、推行对应派系行动后开始推进目标。');}
- seed(id,channel='referral'){if(!this.ready()||!REGION_BY_ID[id]||!CHANNELS.includes(channel))return this.result(false,'当前无法建立联系。');if(this.state.regions[id].influence>0)return this.result(false,'该地区已经接入联系。');if(channel==='academic'&&!this.has('academic'))return this.result(false,'学术交流解锁后可用。');if(channel==='game'&&!this.has('game'))return this.result(false,'三体游戏解锁后可用。');if(!this.spend(8))return this.result(false,'需要8点资源。');const from=NEIGHBORS[id].find(v=>this.state.regions[v].influence>0);this.seedFree(id,channel,from);return this.result(true,'联系已建立；成员仍需逐步形成组织。');}
+ seed(id,channel='referral'){if(!this.ready()||!REGION_BY_ID[id]||!CHANNELS.includes(channel))return this.result(false,'当前无法建立联系。');if(this.state.regions[id].influence>0)return this.result(false,'该地区已经接入联系。');if(channel==='academic'&&!this.has('academic'))return this.result(false,'学术交流解锁后可用。');if(channel==='game'&&!this.has('game'))return this.result(false,'三体游戏解锁后可用。');if(!this.spend(6))return this.result(false,'需要6点资源。');const from=NEIGHBORS[id].find(v=>this.state.regions[v].influence>0);this.seedFree(id,channel,from);return this.result(true,'联系已建立；成员仍需逐步形成组织。');}
  seedFree(id,channel,from){const r=this.state.regions[id];if(!r||r.influence)return false;r.influence=5+(this.has('referral')?4:0)+(channel==='academic'&&REGION_BY_ID[id].research>=1.4?4:0);Members.add(this,id,3);this.emit(from,id,channel);this.log(`${REGION_BY_ID[from]?.name||'现有网络'}通过${{academic:'学术交流',game:'三体游戏',referral:'玩家聚会'}[channel]}接触${REGION_BY_ID[id].name}。`);return true;}
- build(id){const r=this.state.regions[id];if(!this.ready()||!r)return this.result(false,'当前无法建立支部。');if(r.node)return this.result(false,'该地区已有支部。');if(r.influence<this.threshold())return this.result(false,`建立支部需要${this.threshold()}%联络网进度。`);if(!this.spend(12))return this.result(false,'需要12点资源。');const ev=this.makeEvent('branch_type',id);this.state.pendingEvent=ev||{id:'branch_type',region:id};return this.result(true,'选择支部类型。',ev?{event:ev}:{});}
+ build(id){const r=this.state.regions[id];if(!this.ready()||!r)return this.result(false,'当前无法建立支部。');if(r.node)return this.result(false,'该地区已有支部。');if(r.influence<this.threshold())return this.result(false,`建立支部需要${this.threshold()}%联络网进度。`);if(!this.spend(10))return this.result(false,'需要10点资源。');const ev=this.makeEvent('branch_type',id);this.state.pendingEvent=ev||{id:'branch_type',region:id};return this.result(true,'选择支部类型。',ev?{event:ev}:{});}
  completeBranch(id,kind){const r=this.state.regions[id];if(!r||r.node)return;r.node=true;r.active=true;r.kind=kind;this.refresh();this.flushGoal();this.checkEnd();this.log(`${REGION_BY_ID[id].name}${kind==='lab'?'研究所':kind==='vault'?'金库':'联络站'}成立。`);}
  useCard(id){const s=this.state,DEF=ACTION_CARDS.find(c=>c.id===id);if(!DEF)return this.result(false,'没有这项行动。');
   if(!this.ready())return this.result(false,'当前无法执行行动。');
