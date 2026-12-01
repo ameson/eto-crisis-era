@@ -17,9 +17,10 @@
 | --- | --- | --- |
 | Cloudflare Pages | https://eto-crisis-era.pages.dev/ | 手动 `wrangler pages deploy .deploy`（见下） |
 | 自定义域 | https://eto.qioo.ccwu.cc/ | 同上，绑定在同一 Pages 项目 |
-| GitHub 仓库（私有） | https://github.com/ameson/eto-crisis-era | 仅作代码备份，Pages 已下线 |
+| GitHub 仓库（公开） | https://github.com/ameson/eto-crisis-era | 源分支 `main` / `(root)`，Pages 需在仓库设置里手动启用一次 |
+| GitHub Pages | https://ameson.github.io/eto-crisis-era/ | 启用后随 main 自动发布 |
 
-Cloudflare Pages 与自定义域是唯一对外的试玩入口。GitHub 仓库已转为私有，GitHub Pages 随之失效（免费账户不支持私有仓库发布 Pages），`https://ameson.github.io/eto-crisis-era/` 返回 404，不要再对外引用。
+仓库曾短暂转为私有，GitHub 随即关闭了 Pages 站点（API `has_pages=false`）。改回公开不会自动恢复，需要在 Settings → Pages 里重新选 `main` / `(root)` 发布一次，之后才能访问上述地址。
 
 三站内容一致：根目录 `index.html`（由 `tools/build.ps1` 从 `src/game.html` 复制）。14.7 MB 经 gzip / brotli 压到约 9.7 MB。
 
