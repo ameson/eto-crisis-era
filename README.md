@@ -2,6 +2,12 @@
 
 三体主题的单文件网页策略游戏。基于 [Earth-three-body-movement](https://shzqd1195-sys.github.io/Earth-three-body-movement/) 重做难度曲线与玩法结构。
 
+## 在线试玩
+
+https://ameson.github.io/eto-crisis-era/
+
+GitHub Pages，源为根目录 `index.html`（由 `tools/build.ps1` 从 `src/game.html` 复制）。push 到 main 后自动重新发布。服务器已开 gzip，14.7 MB 传输量约 9.7 MB。
+
 ## 运行
 
 直接双击 `src/game.html`，或起一个静态服务器：
