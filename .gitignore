@@ -7,3 +7,6 @@ src/game.before-wallfacer.html
 Thumbs.db
 .deploy/
 .wrangler/
+.deploy/
+.wrangler/
+
