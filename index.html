@@ -1852,26 +1852,7 @@ body:is(.link-interrupting,.link-lost:has(#endDialog[open])) :is(#toast,.skill-t
 .ending-grade span{font-size:11px;letter-spacing:.16em;color:#8d9aa0}
 .ending-grade strong{font-size:30px;line-height:1;letter-spacing:.06em;color:#e8f4f7}
 .ending-grade small{font-size:11px;color:#8d9aa0}</style>
-<style id="facer-style">
-.facer-panel{margin-bottom:16px;padding:18px}
-.facer-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:13px;flex-wrap:wrap}
-.facer-head h2{font-size:16px;font-weight:500;letter-spacing:1.5px;color:#dbe7f0}
-.facer-head span{font-size:11px;color:#76899b;letter-spacing:.5px}
-.facer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.facer-card{position:relative;border:1px solid #2b3f52;background:#0b1420aa;padding:12px 13px}
-.facer-card.broken{border-color:#3f6b52;background:#0b1912aa}
-.facer-card h3{font-size:14px;font-weight:500;letter-spacing:.6px;color:#e2ecf4;margin-bottom:3px}
-.facer-card .fr-role{display:block;font-size:10px;color:#6c8094;letter-spacing:1px}
-.facer-card .fr-open{font-size:11.5px;color:#9baec2;line-height:1.55;margin:9px 0 0}
-.facer-card .fr-open b{color:#7f93a8;font-weight:400;letter-spacing:.5px}
-.facer-card .fr-hint{font-size:11px;color:#c9ba8b;line-height:1.6;border-left:2px solid #6b5c33;padding-left:9px;margin:9px 0 0}
-.facer-card .fr-hint.none{color:#5a6a7a;border-color:#2a3947}
-.facer-card .fr-act{margin-top:10px;width:100%;min-height:36px;font-size:12px;letter-spacing:1px;border:1px solid #3d5a70;background:#122334;color:#bcd6e4}
-.facer-card .fr-act:hover:not([disabled]){border-color:#78e0ee;color:#e8fbff}
-.facer-card .fr-done{display:inline-block;margin-top:10px;font-size:11px;color:#8ddba8;letter-spacing:1.5px}
-.facer-empty{font-size:12px;color:#7a8b9c;line-height:1.7}
-@media (max-width:820px){.facer-list{grid-template-columns:1fr}.facer-panel{padding:14px}}
-</style><style id="mobile-fit">
+<style id="mobile-fit">
 @media (max-width:900px){
 html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
 .app-shell{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;height:auto!important;min-height:100dvh!important;overflow:visible!important;padding-bottom:22px!important}
@@ -1952,11 +1933,55 @@ main{flex:none!important;height:auto!important;min-height:0!important;display:bl
   .app-shell>.command-deck.global-hud{
     order:4;flex:0 0 auto;
     position:fixed!important;left:0;right:0;bottom:0;z-index:90;
-    margin:0!important;height:auto!important;max-height:42svh;overflow:auto;
-    padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important;
+    margin:0!important;height:auto!important;max-height:none!important;overflow:visible!important;
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom))!important;
     background:linear-gradient(180deg,#060f14e8,#060f14fb 22%)!important;
     backdrop-filter:blur(14px);border-top:1px solid #3d6a6555;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:3px 14px!important;align-items:start!important;
   }
+  .app-shell>.command-deck.global-hud .evolution-dock,
+  .app-shell>.command-deck.global-hud .world-metrics{display:contents!important}
+  .app-shell>.command-deck.global-hud .evolution-shortcuts{display:none!important}
+  .app-shell>.command-deck.global-hud .resource-bank{
+    grid-column:1;grid-row:1;display:flex!important;flex-direction:row!important;
+    align-items:baseline!important;gap:7px!important;height:auto!important;
+    min-width:0!important;padding:0!important;border:0!important;
+  }
+  .app-shell>.command-deck.global-hud .resource-bank span{font-size:10px!important;white-space:nowrap;line-height:1.2}
+  .app-shell>.command-deck.global-hud .resource-bank strong{font-size:19px!important;line-height:1!important}
+  .app-shell>.command-deck.global-hud .stat{
+    display:flex!important;flex-direction:column!important;gap:1px!important;
+    min-width:0!important;min-height:0!important;padding:0!important;border:0!important;
+    grid-template-rows:none!important;
+  }
+  .app-shell>.command-deck.global-hud .stat-label{
+    font-size:10px!important;line-height:1.2!important;letter-spacing:0!important;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .app-shell>.command-deck.global-hud .stat>strong{font-size:18px!important;line-height:1.1!important}
+  .app-shell>.command-deck.global-hud .stat>strong span{font-size:10px!important;margin-left:1px}
+  .app-shell>.command-deck.global-hud .goal-daily{display:none!important}
+  .app-shell>.command-deck.global-hud .global-progress,
+  .app-shell>.command-deck.global-hud .tiny-progress{
+    position:static!important;height:2px!important;margin-top:2px!important;bottom:auto!important;
+  }
+  .app-shell>.command-deck.global-hud .mission-tick{display:none!important}
+  .app-shell>.command-deck.global-hud .global-investigation{
+    position:static!important;padding:0!important;border:0!important;min-width:0!important;
+  }
+  .app-shell>.command-deck.global-hud .global-investigation .section-caption{
+    font-size:10px!important;line-height:1.2!important;margin:0!important;
+  }
+  .app-shell>.command-deck.global-hud .global-investigation .threat-tag,
+  .app-shell>.command-deck.global-hud .global-investigation .threat-meta{display:none!important}
+  .app-shell>.command-deck.global-hud .global-investigation .threat-value{margin:0!important;line-height:1.1!important}
+  .app-shell>.command-deck.global-hud .global-investigation .threat-value strong{font-size:18px!important;line-height:1.1!important}
+  .app-shell>.command-deck.global-hud .global-investigation .threat-value strong span{font-size:10px!important;margin-left:1px}
+  .app-shell>.command-deck.global-hud .global-investigation .threat-progress{
+    position:static!important;height:2px!important;margin-top:2px!important;
+  }
+  .app-shell>.command-deck.global-hud .threat-chart{display:none!important}
   .app-shell>.screen-ruler{display:none!important}
 
   main,.world-view{height:auto!important;min-height:0!important;overflow:visible!important}
@@ -2071,9 +2096,9 @@ main{flex:none!important;height:auto!important;min-height:0!important;display:bl
  </section>
  <section id="intelView" class="intel-view" hidden>
   <header class="archive-header"><div><h1>情报档案</h1><p id="intelContext"></p></div><button id="restartBtn" class="bevel secondary">重新开始</button></header>
-  <div class="intel-body"><section class="facer-panel panel" id="facerPanel" hidden><div class="facer-head"><h2>破壁档案</h2><span id="facerMeta">尚未公布</span></div><div class="facer-list" id="facerList"></div></section><section class="membership-panel panel"><div class="member-heading"><div><span>正式成员</span><strong id="memberTotal"><span class="member-value">0</span> <small class="member-unit">人</small></strong></div><p id="memberNet">尚未开始招募</p></div><div id="memberComposition" class="member-composition"></div><div id="researchPartners" class="research-partners" hidden></div></section>
+  <div class="intel-body"><section class="membership-panel panel"><div class="member-heading"><div><span>正式成员</span><strong id="memberTotal"><span class="member-value">0</span> <small class="member-unit">人</small></strong></div><p id="memberNet">尚未开始招募</p></div><div id="memberComposition" class="member-composition"></div><div id="researchPartners" class="research-partners" hidden></div></section>
    <section class="intel-journal panel"><h2>行动记录</h2><div class="journal-scroll"><div id="fullLog"></div><details class="archive-trend"><summary>查看进度曲线</summary><div id="actionTimeline"></div></details></div></section>
-   <aside class="intel-overview panel"><h2>行动概况</h2><div id="intelSummary"></div><div class="archive-actions"><button id="manualSave" class="bevel">保存进度</button><button id="loadBtn" class="bevel secondary">读取存档</button></div><details class="archive-credits"><summary>来源与致谢</summary><p class="map-credit"><b>本作基于</b> <a href="https://github.com/shzqd1195-sys/Earth-three-body-movement" target="_blank" rel="noopener">Earth-three-body-movement</a>（作者：shzqd1195-sys）改编。原作提供了三派世界观、地区经营骨架与地图美术，本版在其上重做了难度曲线、面壁者/破壁人对局、移动端布局与结局评级。<b>感谢原作者的开源分享。</b>原始仓库未附许可证声明，若涉及授权问题请通过仓库 Issue 联系，我们会立即调整。</p><p class="map-credit">与小说《三体》相关的设定、人物与情节版权归刘慈欣及版权方所有，本作仅为同人性质的策略推演，非商业用途。</p><p class="map-credit">地图边界、陆地阴影与海底地形：Natural Earth（公共领域）。地表与夜景：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。已作纹理压缩与地形光照渲染。地区划分仅用于游戏。</p></details></aside>
+   <aside class="intel-overview panel"><h2>行动概况</h2><div id="intelSummary"></div><div class="archive-actions"><button id="manualSave" class="bevel">保存进度</button><button id="loadBtn" class="bevel secondary">读取存档</button></div><details class="archive-credits"><summary>来源与致谢</summary><p class="map-credit"><b>本作基于</b> <a href="https://github.com/shzqd1195-sys/Earth-three-body-movement" target="_blank" rel="noopener">Earth-three-body-movement</a>（作者：shzqd1195-sys）改编。原作提供了三派世界观、地区经营骨架与地图美术，本版在其上重做了难度曲线、移动端布局与结局评级。<b>感谢原作者的开源分享。</b>原始仓库未附许可证声明，若涉及授权问题请通过仓库 Issue 联系，我们会立即调整。</p><p class="map-credit">与小说《三体》相关的设定、人物与情节版权归刘慈欣及版权方所有，本作仅为同人性质的策略推演，非商业用途。</p><p class="map-credit">地图边界、陆地阴影与海底地形：Natural Earth（公共领域）。地表与夜景：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。已作纹理压缩与地形光照渲染。地区划分仅用于游戏。</p></details></aside>
   </div>
  </section>
 </main>
@@ -2096,7 +2121,7 @@ main{flex:none!important;height:auto!important;min-height:0!important;display:bl
  </div>
 </dialog>
 <dialog id="eventDialog" class="event-dialog" aria-labelledby="eventTitle" aria-describedby="eventDescription"><div class="dialog-topline"><span class="bulletin-identity"><i class="official-eto-symbol" aria-hidden="true"></i><span id="eventSource">ETO 简报</span></span><span id="eventDay"></span></div><div class="event-body"><div class="event-header"><div class="event-header-copy"><span class="eyebrow" id="eventRegion"></span><h2 id="eventTitle"></h2></div><div id="eventSymbol" class="event-visual-slot" aria-hidden="true"></div></div><p id="eventDescription"></p><div id="eventOptions"></div></div><div class="dialog-footnote" id="eventFootnote">时间已暂停 · 作出选择后恢复行动</div></dialog>
-<dialog id="helpDialog" class="help-dialog"><div class="dialog-topline"><span>行动指南</span><button class="close-dialog" aria-label="关闭行动指南">×</button></div><h2>从第一位同志，到全球组织。</h2><div class="help-steps"><div><b>01</b><h3>选一处起点</h3><p>在地图上选择地区，联系第一批同志。成员将逐日招募，联络网进度不代表人口比例。</p></div><div><b>02</b><h3>宣传与组织</h3><p>选择联络方式接触新地区。联络网建设达到门槛即可建立支部；在行动纲领中安排宣传、组织建设与派系行动。</p></div><div><b>03</b><h3>赶在调查完成之前</h3><p>先推行本派行动，再汇集地区贡献。阶段上限依次为35%、70%、100%；达到阶段要求后继续加点。调查若先完成，审判日号将在古筝行动中被摧毁。</p></div><div><b>04</b><h3>两种代价</h3><p>建立支部时要选类型，之后不能更改：研究所推目标最狠但更显眼，联络站扩网最快，金库只产资源。推进越快，智子监视涨得越快；涨到 80 它就亲自下场，要么交出进度，要么被拿走一个已推行的节点。</p></div><div><b>05</b><h3>四张牌</h3><p>地图下方是你能主动打出的行动：宇宙闪烁（全网影响 +6，但暴露和智子都涨）、策反调查员（调查 −9）、紧急转移（救回一个被摧毁的支部）、强行推进（目标 +3.5，智子 +14）。每张有独立冷却，什么时候用它们，比按不按按钮更决定结局。</p></div><div><b>06</b><h3>面壁者与破壁人</h3><p>第 2 天你会被要求选定一项面壁战略，选定后不能更改：群星（传播快但暴露高）、静默（藏得深但穷）、献祭（支部贡献高但要付纯度）、渗透（拖慢调查但智子盯得更紧）。情报栏会显示破壁推演——它按你的支部形态是否雷同、网络规模、技能数量累积。想让推演慢下来，就故意建一处和主流形态不同的支部当诱饵，代价是那个支部本身不划算。</p></div></div><p class="help-tip">用滚轮或地图上的 ＋ / − 缩放，放大后拖动，点击陆地选择地区。「专注地图」可收起界面。空格暂停，数字 1、2、4 调整速度。打开行动纲领和情报档案时暂停。</p><button class="bevel primary close-dialog">开始行动</button></dialog>
+<dialog id="helpDialog" class="help-dialog"><div class="dialog-topline"><span>行动指南</span><button class="close-dialog" aria-label="关闭行动指南">×</button></div><h2>从第一位同志，到全球组织。</h2><div class="help-steps"><div><b>01</b><h3>选一处起点</h3><p>在地图上选择地区，联系第一批同志。成员将逐日招募，联络网进度不代表人口比例。</p></div><div><b>02</b><h3>宣传与组织</h3><p>选择联络方式接触新地区。联络网建设达到门槛即可建立支部；在行动纲领中安排宣传、组织建设与派系行动。</p></div><div><b>03</b><h3>赶在调查完成之前</h3><p>先推行本派行动，再汇集地区贡献。阶段上限依次为35%、70%、100%；达到阶段要求后继续加点。调查若先完成，审判日号将在古筝行动中被摧毁。</p></div><div><b>04</b><h3>两种代价</h3><p>建立支部时要选类型，之后不能更改：研究所推目标最狠但更显眼，联络站扩网最快，金库只产资源。推进越快，智子监视涨得越快；涨到 80 它就亲自下场，要么交出进度，要么被拿走一个已推行的节点。</p></div><div><b>05</b><h3>四张牌</h3><p>地图下方是你能主动打出的行动：宇宙闪烁（全网影响 +6，但暴露和智子都涨）、策反调查员（调查 −9）、紧急转移（救回一个被摧毁的支部）、强行推进（目标 +3.5，智子 +14）。每张有独立冷却，什么时候用它们，比按不按按钮更决定结局。</p></div></div><p class="help-tip">用滚轮或地图上的 ＋ / − 缩放，放大后拖动，点击陆地选择地区。「专注地图」可收起界面。空格暂停，数字 1、2、4 调整速度。打开行动纲领和情报档案时暂停。</p><button class="bevel primary close-dialog">开始行动</button></dialog>
 <dialog id="endDialog" class="end-dialog"></dialog>
 <dialog id="linkDialog" aria-label="行动结束" tabindex="-1"></dialog>
 <dialog id="confirmDialog" class="confirm-dialog"><div class="dialog-topline"><span>重新建立行动</span><button class="close-dialog" aria-label="取消">×</button></div><h2>结束本次行动？</h2><p>重新开始会覆盖当前浏览器中的存档。</p><div class="confirm-actions"><button class="bevel close-dialog">返回行动</button><button id="confirmRestart" class="bevel primary">重新开始</button></div></dialog>
@@ -3000,24 +3025,6 @@ const ACTION_CARDS=[{id:'miracle',name:'宇宙闪烁',cost:18,cd:40,desc:'全网
 {id:'flip',name:'策反调查员',cost:22,cd:34,desc:'联合调查 −9，暴露 −5。'},
 {id:'relocate',name:'紧急转移',cost:12,cd:28,desc:'恢复一个被摧毁的支部；若无则新建一处联络站，纯度 +4。'},
 {id:'surge',name:'强行推进',cost:20,cd:26,desc:'目标推进 +3.5，智子监视 +14。'}];
-const FACERS=[
- {id:'taylor',name:'弗里德里克·泰勒',role:'前美国国防部长',real:'quantum',open:'组建一支以球状闪电为武器的太空舰队',
-  hint:'他反复索要球状闪电武器的完整发展史，并追问宏观量子态在太空中的稳定性——他要的从来不是武器本身。'},
- {id:'rediaz',name:'曼努尔·雷迪亚兹',role:'委内瑞拉总统',real:'blackmail',open:'以恒星级氢弹建立对三体世界的威慑',
-  hint:'他坚持把恒星型氢弹埋在水星地表而非地球轨道，并要求论证"把整个太阳系作为人质"的可行性。'},
- {id:'hines',name:'比尔·希恩斯',role:'英国脑科学家',real:'defeat',open:'用思想钢印把必胜信念固化进人类大脑',
-  hint:'钢印测试样本里，"人类必败"的通过率整齐得反常，而"人类必胜"的通过率波动极大。'},
- {id:'luo',name:'罗辑',role:'面壁者',real:'darkforest',open:'拒绝公开任何计划，只要一座庄园和一位画师',
-  hint:'他向宇宙广播了一条咒语：一串坐标，指向一颗编号不起眼的恒星，之后再无解释。'}
-];
-const FACER_STRATS=[
- {id:'quantum',name:'量子幽灵舰队',desc:'用球状闪电制造宏观量子态的军队，阵亡者以幽灵形态继续作战。'},
- {id:'blackmail',name:'同归于尽威慑',desc:'把恒星型氢弹埋进水星，以整个太阳系为质，用毁灭换取谈判。'},
- {id:'defeat',name:'失败主义钢印',desc:'给人类打上"必败"的思想钢印，推动逃亡而不是抵抗。'},
- {id:'darkforest',name:'黑暗森林威慑',desc:'向宇宙公布三体世界的坐标，用更强大的毁灭者要挟双方。'}
-];
-window.__ETO_FACERS=FACERS;
-window.__ETO_STRATS=FACER_STRATS;
 window.__ETO_CARDS=ACTION_CARDS;
 const FACTIONS={
  arrival:{name:'降临派',icon:'signal',belief:'我们不知道外星文明是什么样子，但知道人类。',quoteBy:'伊文斯',ideal:'借三体之力，毁灭人类文明。',goal:'科技封锁度',goalEn:'SCIENCE BLOCKADE',bonus:'科研地区贡献 +20%',cost:'基础暴露 +6',passive:'关键科研地区的成员贡献更高，但行动更易引起注意。',threshold:20,extra:0,terminalSkill:'arrival_total',mission:'推行物理学不存在了，逐步配合智子封锁人类基础科研。',endingTitle:'科学的长夜',ending:'关键基础科研持续陷入停滞。ETO 的地面网络完成了本阶段协作，智子的封锁仍在继续；舰队尚在遥远的旅途中。'},
@@ -3079,7 +3086,7 @@ const OPERATIONS={
 const CHANNELS=['academic','game','referral'];
 const dist=(a,b)=>{let dx=Math.abs(a.xy[0]-b.xy[0]);dx=Math.min(dx,360-dx);return dx*dx*.5+(a.xy[1]-b.xy[1])**2;};
 const NEIGHBORS=Object.fromEntries(REGIONS.map(r=>[r.id,REGIONS.filter(v=>v!==r).sort((a,b)=>dist(r,a)-dist(r,b)).map(v=>v.id)]));
-function fresh(faction,seed){return {version:2,memberModel:1,operationRules:1,pendingGoal:0,faction,day:1,insight:36+FACTIONS[faction].extra,purity:100,sophon:0,deck:{},sophonHits:0,wallfacer:null,wallBreak:0,wallBreakHits:0,wallPicked:false,wallBroken:false,wallBait:0,facers:null,facerOpen:false,facerHints:0,facerNextHint:0,facerBroken:0,facerFail:0,pcoStage:0,nextOrderDay:16,orderIndex:0,newsApplied:{},protocol:0,counter:0,counterWork:0,counterTotal:100,discoveryWork:0,discoveredDay:null,discoveryLegacy:false,exposureMod:0,started:false,ended:null,paused:false,speed:1,selected:'cn',regions:Object.fromEntries(REGIONS.map(r=>[r.id,{influence:0,node:false,active:false,cooldown:0,members:Members.empty(),recruitCarry:0,lastJoined:0}])),upgrades:{spread:0,org:0,sophon:0},skills:[],logs:[],history:[0],timeline:[],collectibles:[],news:News.empty(),pendingEvent:null,nextEventDay:8,eventIndex:0,maxNodes:0,seed,runId:'eto-'+seed+'-'+Date.now().toString(36),transmissions:[],nextTransmissionId:1,nextCollectibleId:1,slowUntil:0,purgeUntil:0,highExposure:0,researchBonusUntil:0};}
+function fresh(faction,seed){return {version:2,memberModel:1,operationRules:1,pendingGoal:0,faction,day:1,insight:36+FACTIONS[faction].extra,purity:100,sophon:0,deck:{},sophonHits:0,pcoStage:0,nextOrderDay:16,orderIndex:0,newsApplied:{},protocol:0,counter:0,counterWork:0,counterTotal:100,discoveryWork:0,discoveredDay:null,discoveryLegacy:false,exposureMod:0,started:false,ended:null,paused:false,speed:1,selected:'cn',regions:Object.fromEntries(REGIONS.map(r=>[r.id,{influence:0,node:false,active:false,cooldown:0,members:Members.empty(),recruitCarry:0,lastJoined:0}])),upgrades:{spread:0,org:0,sophon:0},skills:[],logs:[],history:[0],timeline:[],collectibles:[],news:News.empty(),pendingEvent:null,nextEventDay:8,eventIndex:0,maxNodes:0,seed,runId:'eto-'+seed+'-'+Date.now().toString(36),transmissions:[],nextTransmissionId:1,nextCollectibleId:1,slowUntil:0,purgeUntil:0,highExposure:0,researchBonusUntil:0};}
 class Game{
  constructor(faction='rescue',seed=Date.now()%2147483646+1){if(!FACTIONS[faction])faction='rescue';seed=Number.isInteger(seed)?Math.abs(seed)%2147483646+1:1;this.state=fresh(faction,seed);}
  regionInfo(id){return REGION_BY_ID[id];}
@@ -3129,14 +3136,11 @@ class Game{
  income(){if(!this.state.started)return 0;let n=.70+(this.has('funding1')?.15:0);for(const id of this.activeIds()){if(!this.memberCount(id))continue;const r=REGION_BY_ID[id];let v=.32*(.5+r.wealth*.5)*(.7+Math.min(.9,this.state.regions[id].members.patrons*.02))*(this.state.regions[id].kind==='hub'?.8:1)*(this.state.faction==='survivor'?1.25:1);if(this.has('funding1')&&r.wealth>=1.4)v*=1.25;if(this.has('funding2'))v*=1.2;if(this.has('gentle')&&r.community>1.3)v*=1.15;if(this.has('survivor_mutual'))v*=1.15;if(this.state.regions[id].kind==='vault')v+=.45;n+=v;}let _in=n*(this.state.day<this.state.purgeUntil?.75:1);return _in;}
  discoveryRate(){const s=this.state;if(!s.started||s.ended||s.discoveredDay!==null)return 0;return Math.max(0,this.exposure()-4)+s.protocol*.08;}
  discover(){const s=this.state;if(s.discoveredDay!==null)return;s.discoveredDay=s.day;s.discoveryWork=DISCOVERY_THRESHOLD;this.log('分散线索已关联到组织。联合调查开始，低调活动仍可减轻后续压力。','event');}
- counterRate(){const s=this.state;if(!s.started||s.ended||s.discoveredDay===null)return 0;let work=(.098+this.exposure()*.010+s.protocol*.0025)*(1+Math.max(0,s.day-s.discoveredDay)*.0075)*(s.investigationBoost?1.25:1);if(this.has('isolation1'))work*=.8;if(this.has('isolation2'))work*=.8;work*=this.facerPressure();return work/s.counterTotal*100;}
+ counterRate(){const s=this.state;if(!s.started||s.ended||s.discoveredDay===null)return 0;let work=(.098+this.exposure()*.010+s.protocol*.0025)*(1+Math.max(0,s.day-s.discoveredDay)*.0075)*(s.investigationBoost?1.25:1);if(this.has('isolation1'))work*=.8;if(this.has('isolation2'))work*=.8;return work/s.counterTotal*100;}
  contactMultiplier(id){const s=this.state,m=REGION_BY_ID[id];let n=1;if(this.has('culture')&&m.wealth>1)n*=1+Math.max(0,m.wealth-1)*.35;if(this.state.day<this.state.slowUntil)n*=.35;if(s.regions[id]&&s.regions[id].kind==='hub')n*=1.35;if(this.has('eco')&&m.community>1.3)n*=1.2;if(this.has('species'))n*=1.1;if(this.has('agriculture')&&m.community>1.3)n*=1.2;if(this.has('frontiers')&&m.research>=1.4)n*=1.2;if(this.has('campus')&&m.research>=1.4)n*=1.2;if(this.has('game'))n*=1.1;if(this.has('local'))n*=1.12;if(this.has('culture')&&m.wealth<1)n*=1.2;if(this.has('cross'))n*=1.2;if(this.has('funding2')&&m.wealth>=1.4)n*=1.15;if(this.has('quiet1'))n*=.95;if(this.has('quiet2'))n*=.95;if(this.has('arrival_discipline'))n*=.95;if(s.faction==='rescue'&&m.research>=1.4)n*=1.15;if(this.has('rescue_faith')&&m.research>=1.4)n*=1.15;if(s.day<s.slowUntil)n*=.5;return n;}
  influenceRate(id){const s=this.state,r=s.regions[id],m=REGION_BY_ID[id];if(!r||r.influence<=0||r.influence>=100)return 0;const p=r.influence/100,n=.83*m.growth*(.32+3.6*p)*(1-p)/(1+Math.max(0,m.wealth-1)*.35)*this.contactMultiplier(id);return Math.min(100-r.influence,Math.max(.04,n));}
  regionWeight(id){const r=REGION_BY_ID[id];if(!r)return 0;return this.state.faction==='arrival'?(r.research*.85+r.wealth*.15)*(r.research>=1.4?1.2:1):this.state.faction==='rescue'?r.research*.85+r.wealth*.15:r.community*.8+r.wealth*.2;}
  regionContribution(id){const r=this.state.regions[id],m=REGION_BY_ID[id];if(!r||!r.active||!this.memberCount(id)||!this.operationStarted())return 0;let n=.0098*Math.sqrt(Members.effective(this,id))*Math.sqrt(this.regionWeight(id));if(this.state.faction==='rescue'){n*=.9;if(id==='cn'&&this.has('rescue_group'))n+=this.has('rescue_compute')?.045:.025;}if(this.has('pastoral')&&m.community>1.3)n*=1.15;if(this.has('empathy'))n*=1.12;if(this.has('cross'))n*=1.15;if(this.has('arrival_sin'))n*=1.15;if(this.has('arrival_doubt')&&m.research>=1.4)n*=1.25;if(this.has('arrival_sophon'))n*=1.2;if(this.has('arrival_projection'))n*=1.1;if(this.has('rescue_archive'))n*=1.15;if(this.has('rescue_group')&&m.research>=1.4)n*=1.25;if(this.has('rescue_compute'))n*=1.2;if(this.has('rescue_plan'))n*=1.1;if(this.has('survivor_mutual'))n*=1.1;if(this.has('survivor_autonomy'))n*=1.25;if(this.has('survivor_service'))n*=1.15;if(this.has(this.faction().terminalSkill))n*=1.2;if(this.state.day<this.state.purgeUntil)n*=.75;if(this.state.day<this.state.researchBonusUntil)n*=1.2;n*=(.55+.45*this.state.purity/100);if(r.kind==='lab')n*=1.5;else if(r.kind==='vault')n*=.35;return n;}
- facerAlive(){const s=this.state;if(!s.facers)return 0;return Object.values(s.facers).filter(f=>!f.broken).length;}
- facerPressure(){const alive=this.facerAlive();if(!alive)return this.state.facerOpen?0.72:1;return 1+alive*0.10;}
- facerHint(){const s=this.state;if(!s.facers)return null;const pool=Object.keys(s.facers).filter(id=>!s.facers[id].broken);if(!pool.length)return null;const id=pool[Math.floor(this.rng()*pool.length)];const f=s.facers[id];if(f.hint)return id;f.hint=true;s.facerHints=(s.facerHints||0)+1;this.log(`${FACERS.find(x=>x.id===id).name}露出了一处破绽。`,'event');return id;}
  progressCap(){return this.stage().limit;}
  progressRate(){if(!this.state.started||this.state.ended||this.state.protocol>=this.progressCap()-1e-7)return 0;return Math.min(this.progressCap()-this.state.protocol,this.activeIds().reduce((n,id)=>n+this.regionContribution(id),0));}
  advance(n){if(!this.operationStarted()||!this.activeIds().some(id=>this.memberCount(id)>0))return;const s=this.state;if(s.protocol<this.progressCap())s.protocol=Math.min(this.progressCap(),s.protocol+n);}
@@ -3149,7 +3153,7 @@ class Game{
  seed(id,channel='referral'){if(!this.ready()||!REGION_BY_ID[id]||!CHANNELS.includes(channel))return this.result(false,'当前无法建立联系。');if(this.state.regions[id].influence>0)return this.result(false,'该地区已经接入联系。');if(channel==='academic'&&!this.has('academic'))return this.result(false,'学术交流解锁后可用。');if(channel==='game'&&!this.has('game'))return this.result(false,'三体游戏解锁后可用。');if(!this.spend(8))return this.result(false,'需要8点资源。');const from=NEIGHBORS[id].find(v=>this.state.regions[v].influence>0);this.seedFree(id,channel,from);return this.result(true,'联系已建立；成员仍需逐步形成组织。');}
  seedFree(id,channel,from){const r=this.state.regions[id];if(!r||r.influence)return false;r.influence=5+(this.has('referral')?4:0)+(channel==='academic'&&REGION_BY_ID[id].research>=1.4?4:0);Members.add(this,id,3);this.emit(from,id,channel);this.log(`${REGION_BY_ID[from]?.name||'现有网络'}通过${{academic:'学术交流',game:'三体游戏',referral:'玩家聚会'}[channel]}接触${REGION_BY_ID[id].name}。`);return true;}
  build(id){const r=this.state.regions[id];if(!this.ready()||!r)return this.result(false,'当前无法建立支部。');if(r.node)return this.result(false,'该地区已有支部。');if(r.influence<this.threshold())return this.result(false,`建立支部需要${this.threshold()}%联络网进度。`);if(!this.spend(12))return this.result(false,'需要12点资源。');const ev=this.makeEvent('branch_type',id);this.state.pendingEvent=ev||{id:'branch_type',region:id};return this.result(true,'选择支部类型。',ev?{event:ev}:{});}
- completeBranch(id,kind){const r=this.state.regions[id];if(!r||r.node)return;r.node=true;r.active=true;r.kind=kind;this.refresh();this.flushGoal();this.checkEnd();this.log(`${REGION_BY_ID[id].name}${kind==='lab'?'研究所':kind==='vault'?'金库':'联络站'}成立。`);const ws=this.state;if(ws.facerOpen&&ws.facers){if(this.facerAlive()&&this.rng()<.34)this.facerHint();}}
+ completeBranch(id,kind){const r=this.state.regions[id];if(!r||r.node)return;r.node=true;r.active=true;r.kind=kind;this.refresh();this.flushGoal();this.checkEnd();this.log(`${REGION_BY_ID[id].name}${kind==='lab'?'研究所':kind==='vault'?'金库':'联络站'}成立。`);}
  useCard(id){const s=this.state,DEF=ACTION_CARDS.find(c=>c.id===id);if(!DEF)return this.result(false,'没有这项行动。');
   if(!this.ready())return this.result(false,'当前无法执行行动。');
   s.deck=s.deck||{};const ready=s.deck[id]||0;
@@ -3168,9 +3172,7 @@ class Game{
  buy(id){const s=this.state,k=this.skill(id);if(!this.ready()||!k||this.skillStatus(id)!=='available')return this.result(false,'需要先完成全部前置节点。');const blocked=this.purchaseBlock(id);if(blocked)return this.result(false,blocked+'。');if(!this.spend(k.cost))return this.result(false,`需要${k.cost}点资源。`);s.skills.push(id);s.upgrades[k.category]++;if(id.startsWith('reshuffle'))s.counterTotal*=1.25;if(id==='species')s.exposureMod+=2;if(id==='campus')s.exposureMod+=3;if(['arrival_sin','arrival_sophon'].includes(id))s.exposureMod+=4;if(id==='arrival_total')s.exposureMod+=8;if(id==='survivor_service')s.exposureMod+=3;if(id==='purge'){for(const r of Object.values(s.regions)){r.influence*=.85;Members.lose(r,.15);}s.exposureMod-=10;s.purgeUntil=s.day+21;}this.refresh();if(['arrival_projection','rescue_plan','survivor_service'].includes(id))this.grantGoal(6);if(id==='arrival_projection')this.investigate(5);this.log(`行动已推行：${k.name}。`);News.track(this);this.checkEnd();return this.result(true,`已推行「${k.name}」。`);}
  collect(id){const s=this.state;if(!this.ready())return this.result(false,'当前无法收集。');const c=s.collectibles.find(v=>v.id===id);if(!c)return this.result(false,'这笔捐款已经失效。');s.insight+=c.value;s.collectibles=s.collectibles.filter(v=>v.id!==id);return this.result(true,`获得${c.value}点资源。`,{value:c.value,region:c.region});}
  autoSpread(channel){const sources=this.seededIds();if(!sources.length)return;const source=sources[Math.floor(this.rng()*sources.length)];let targets=REGIONS.filter(r=>!this.state.regions[r.id].influence);if(!targets.length)return;if(channel==='academic')targets.sort((a,b)=>b.research-a.research);else if(channel==='referral')targets.sort((a,b)=>dist(REGION_BY_ID[source],a)-dist(REGION_BY_ID[source],b));else targets.sort((a,b)=>b.population-a.population);const target=targets[Math.floor(this.rng()*Math.min(3,targets.length))];this.seedFree(target.id,channel,source);}
- tick(){const s=this.state;if(!this.ready()||s.paused)return this.result(false,'时间当前暂停。');s.day++;s.insight+=this.income();for(const r of REGIONS)if(s.regions[r.id].influence)this.changeInfluence(r.id,this.influenceRate(r.id),false);this.refresh();Members.day(this);this.flushGoal();const sr=this.progressRate();this.advance(sr);s.sophon=clamp(s.sophon+(sr*1.6+.05-(sr<.15?.65:0))*(s.wallfacer==='infiltrate'?1.35:1),0,100);if(s.discoveredDay===null){s.discoveryWork=Math.min(DISCOVERY_THRESHOLD,s.discoveryWork+this.discoveryRate());if(s.discoveryWork>=DISCOVERY_THRESHOLD)this.discover();}this.investigate(this.counterRate()*s.counterTotal/100);s.highExposure=Math.max(s.highExposure,this.exposure());if(s.day%4===0){s.history.push(s.counter);s.history=s.history.slice(-32);}if(this.has('academic')&&s.day%22===0)this.autoSpread('academic');if(this.has('game')&&s.day%20===0)this.autoSpread('game');if(this.has('referral')&&s.day%18===0)this.autoSpread('referral');if(!this.has('referral')&&s.day%34===0)this.autoSpread('referral');if(s.day%14===0&&s.collectibles.length<4){const ids=this.seededIds();s.collectibles.push({id:s.nextCollectibleId++,region:ids[Math.floor(this.rng()*ids.length)],value:4+Math.floor(this.rng()*3),born:s.day});}s.collectibles=s.collectibles.filter(c=>s.day-c.born<35);if(s.discoveredDay!==null&&s.day-s.discoveredDay===45)this.log('联合调查开始跨地区整合。调查持续越久、行动规模越大，推进越快。','event');this.checkEnd();this.recordTimeline();this.newsShock();this.purityDrift();
-if(!s.ended&&s.started&&!s.facerOpen&&s.day>=10){s.facerOpen=true;s.facers={};for(const f of FACERS)s.facers[f.id]={broken:false,hint:false,tries:0};s.facerNextHint=s.day+6;const fEv=this.makeEvent('facer_intro',s.selected);if(fEv){s.pendingEvent=fEv;return this.result(true,'面壁者计划公布。',{event:fEv});}}
-if(!s.ended&&s.started&&s.facerOpen&&s.facers&&this.facerAlive()>0&&s.day>=s.facerNextHint){s.facerNextHint=s.day+18;this.facerHint();}
+ tick(){const s=this.state;if(!this.ready()||s.paused)return this.result(false,'时间当前暂停。');s.day++;s.insight+=this.income();for(const r of REGIONS)if(s.regions[r.id].influence)this.changeInfluence(r.id,this.influenceRate(r.id),false);this.refresh();Members.day(this);this.flushGoal();const sr=this.progressRate();this.advance(sr);s.sophon=clamp(s.sophon+(sr*1.6+.05-(sr<.15?.65:0)),0,100);if(s.discoveredDay===null){s.discoveryWork=Math.min(DISCOVERY_THRESHOLD,s.discoveryWork+this.discoveryRate());if(s.discoveryWork>=DISCOVERY_THRESHOLD)this.discover();}this.investigate(this.counterRate()*s.counterTotal/100);s.highExposure=Math.max(s.highExposure,this.exposure());if(s.day%4===0){s.history.push(s.counter);s.history=s.history.slice(-32);}if(this.has('academic')&&s.day%22===0)this.autoSpread('academic');if(this.has('game')&&s.day%20===0)this.autoSpread('game');if(this.has('referral')&&s.day%18===0)this.autoSpread('referral');if(!this.has('referral')&&s.day%34===0)this.autoSpread('referral');if(s.day%14===0&&s.collectibles.length<4){const ids=this.seededIds();s.collectibles.push({id:s.nextCollectibleId++,region:ids[Math.floor(this.rng()*ids.length)],value:4+Math.floor(this.rng()*3),born:s.day});}s.collectibles=s.collectibles.filter(c=>s.day-c.born<35);if(s.discoveredDay!==null&&s.day-s.discoveredDay===45)this.log('联合调查开始跨地区整合。调查持续越久、行动规模越大，推进越快。','event');this.checkEnd();this.recordTimeline();this.newsShock();this.purityDrift();
 if(!s.ended&&s.sophon>=80){s.sophon=45;s.sophonHits=(s.sophonHits||0)+1;const nIds=this.activeIds(),nRegion=nIds[Math.floor(this.rng()*nIds.length)]||s.selected;this.log('智子开始直接干预地面网络。','event');const sEv=this.makeEvent('sophon_strike',nRegion);if(sEv){s.pendingEvent=sEv;return this.result(true,'智子开始直接干预。',{event:sEv});}}if(!s.ended&&s.day>=s.nextEventDay){const report=News.next(this);if(report){this.log(report.title,'news');if(report.featured){s.pendingEvent=report;return this.result(true,'收到重要新闻。',{event:report});}}}const pco=this.pendingCounterAction();if(pco)return this.result(true,'作战中心有新动作。',{event:pco});if(!s.ended&&s.day>=s.nextOrderDay)return this.result(true,'收到来自三体的指令。',{event:this.mainOrder()});return this.result(true,'行动推进一日。');}
   newsShock(){const s=this.state;s.newsApplied=s.newsApplied||{};for(const id of Object.keys(s.news.seen||{})){if(s.newsApplied[id])continue;s.newsApplied[id]=1;this.applyNewsShock(id);}}
  applyNewsShock(id){const s=this.state;
@@ -3218,12 +3220,9 @@ if(!s.ended&&s.sophon>=80){s.sophon=45;s.sophonHits=(s.sophonHits||0)+1;const nI
  else if(id==='order_silence'){title='主的指令：保持静默';text='智子传来指令：地面网络过于活跃，暂停一切公开活动。';op('遵命静默','暴露 −8，联络网增长暂停10日。',0,[['exposure',-8],['slow',10]]);op('抗命','暴露 +6，纯度 −8。',0,[['exposure',6],['purity',-8]]);}
  else if(id==='order_purge'){title='主的指令：清除异见';text='三体世界注意到组织内部的分歧。主不接受解释，只接受结果。';op('执行肃清','成员 −10%，纯度 +12。',0,[['members',-0.10],['purity',12]]);op('拒绝执行','纯度 −10，暴露 +3。',0,[['purity',-10],['exposure',3]]);}
  else if(id==='order_push'){title='主的指令：加快行动';text='智子要求地面网络在下一次联络前拿出可见的进展。';op('全力推进','目标 +3%，暴露 +5。',0,[['goal',3],['exposure',5]]);op('按兵不动','纯度 −6，暴露 −2。',0,[['purity',-6],['exposure',-2]]);}
- else if(id==='order_report'){title='主的指令：呈报情报';text='一份关于人类科研机构的清单需要递送。递送渠道本身也是一条线索。';op('按时呈报','花费14点资源；目标 +2%，暴露 +4。',14,[['goal',2],['exposure',4]]);op('拖延呈报','纯度 −8。',0,[['purity',-8]]);}
- else if(id==='facer_intro'){title='面壁者计划';text='行星防御理事会公布了四位面壁者。他们可以动用行星级资源、可以撒谎、可以什么都不说——而没有人能追问。ETO 只有一个办法：派人看穿他们。你是破壁人。进入「情报档案」，根据他们留下的迹象推断真实战略，然后当众宣布破壁。';op('开始推演','将 4 位面壁者列入档案，破壁成功可瓦解人类防线。',0,[['facerOpen',1]]);}
- else if(id==='wall_break'){title='破壁人：我看到了你的战略';text='他站在你面前，把你的行为轨迹一条一条摆出来。支部形态、推进节奏、每一次迟疑——全都被算进了他的推演。你的面壁战略已经失效。';op('承认破壁','纯度 −10，破壁推演清零。',0,[['purity',-10],['wallReset',0]]);op('拒绝承认','纯度 −18，联络网增长封锁 12 日。',0,[['purity',-18],['slow',12]]);}
- else if(id==='contact_update'){title='初次联络';text=`${name}的联络仍处于早期阶段。整理已有交流，可以为下一步行动积累组织资源。`;op('整理交流记录','获得5点资源。',0,[['insight',5]]);}
+ else if(id==='order_report'){title='主的指令：呈报情报';text='一份关于人类科研机构的清单需要递送。递送渠道本身也是一条线索。';op('按时呈报','花费14点资源；目标 +2%，暴露 +4。',14,[['goal',2],['exposure',4]]);op('拖延呈报','纯度 −8。',0,[['purity',-8]]);} else if(id==='contact_update'){title='初次联络';text=`${name}的联络仍处于早期阶段。整理已有交流，可以为下一步行动积累组织资源。`;op('整理交流记录','获得5点资源。',0,[['insight',5]]);}
  else return null;return{id,title,text,region,options};}
- applyEventEffects(ev,o){const s=this.state;for(const [type,n]of o.ops){if(type==='goal')this.advance(n);else if(type==='insight')s.insight+=n;else if(type==='influence')this.changeInfluence(ev.region,n);else if(type==='exposure')s.exposureMod+=n;else if(type==='investigation')this.investigate(n);else if(type==='leakInfluence')this.changeInfluence(ev.region,n*(this.has('purge')?.5:1));else if(type==='leakInvestigation')this.investigate(n*(this.has('purge')?.5:1));else if(type==='researchBonus')s.researchBonusUntil=s.day+n+1;else if(type==='purity')s.purity=clamp(s.purity+n,35,100);else if(type==='slow')s.slowUntil=s.day+n+1;else if(type==='members'){for(const r of Object.values(s.regions))Members.lose(r,Math.min(.9,Math.max(0,-n)));}else if(type==='destroy'){const ids=this.activeIds();if(ids.length){const id=ids[Math.floor(this.rng()*ids.length)];const r=s.regions[id];r.active=false;r.node=false;r.influence*=.5;}}else if(type==='counter'){s.counterWork=Math.max(0,s.counterWork+n*s.counterTotal/100);}else if(type==='branch'){this.completeBranch(ev.region,n);}else if(type==='sophon')s.sophon=clamp(s.sophon+n,0,100);else if(type==='facerOpen'){s.facerOpen=true;}else if(type==='loseSkill'){const pool=s.skills.filter(id=>id!==this.faction().terminalSkill);if(pool.length){const drop=pool[Math.floor(this.rng()*pool.length)];s.skills=s.skills.filter(id=>id!==drop);s.upgrades[SKILL_BY_ID[drop].category]=Math.max(0,s.upgrades[SKILL_BY_ID[drop].category]-1);this.log('智子剥夺了「'+SKILL_BY_ID[drop].name+'」。','event');}}}this.refresh();}
+ applyEventEffects(ev,o){const s=this.state;for(const [type,n]of o.ops){if(type==='goal')this.advance(n);else if(type==='insight')s.insight+=n;else if(type==='influence')this.changeInfluence(ev.region,n);else if(type==='exposure')s.exposureMod+=n;else if(type==='investigation')this.investigate(n);else if(type==='leakInfluence')this.changeInfluence(ev.region,n*(this.has('purge')?.5:1));else if(type==='leakInvestigation')this.investigate(n*(this.has('purge')?.5:1));else if(type==='researchBonus')s.researchBonusUntil=s.day+n+1;else if(type==='purity')s.purity=clamp(s.purity+n,35,100);else if(type==='slow')s.slowUntil=s.day+n+1;else if(type==='members'){for(const r of Object.values(s.regions))Members.lose(r,Math.min(.9,Math.max(0,-n)));}else if(type==='destroy'){const ids=this.activeIds();if(ids.length){const id=ids[Math.floor(this.rng()*ids.length)];const r=s.regions[id];r.active=false;r.node=false;r.influence*=.5;}}else if(type==='counter'){s.counterWork=Math.max(0,s.counterWork+n*s.counterTotal/100);}else if(type==='branch'){this.completeBranch(ev.region,n);}else if(type==='sophon')s.sophon=clamp(s.sophon+n,0,100);else if(type==='loseSkill'){const pool=s.skills.filter(id=>id!==this.faction().terminalSkill);if(pool.length){const drop=pool[Math.floor(this.rng()*pool.length)];s.skills=s.skills.filter(id=>id!==drop);s.upgrades[SKILL_BY_ID[drop].category]=Math.max(0,s.upgrades[SKILL_BY_ID[drop].category]-1);this.log('智子剥夺了「'+SKILL_BY_ID[drop].name+'」。','event');}}}this.refresh();}
  eventOptionPreview(index){
   const s=this.state,ev=s.pendingEvent&&this.makeEvent(s.pendingEvent.id,s.pendingEvent.region),o=ev?.options[index];
   if(!o||s.ended)return{allowed:false,reason:s.ended?'本次行动已结束。':'当前没有有效的事件选项。'};
@@ -3881,63 +3880,12 @@ function renderEvolutionStatus(){
  const total=Object.values(state.regions).reduce((sum,r)=>sum+r.influence,0)/REGIONS.length;
  $('#evolutionIndicators').innerHTML=[['正式成员',game.members().total,'members','人'],[faction().goal,state.protocol,'goal','%'],['组织暴露',game.exposure(),'exposure',' / 100'],['联合调查',state.counter,'counter','%']].map(([label,value,type,unit])=>`<div class="evo-indicator ${type}"><div><span>${label}</span><b>${type==='members'?value.toLocaleString('zh-CN'):value.toFixed(1)}<small>${unit}</small></b></div><div class="evo-indicator-track" ${type==='members'?'hidden':''} role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value.toFixed(1)}"><i style="width:${Math.max(0,Math.min(100,value))}%"></i></div></div>`).join('');
 }
-function renderFacerPanel(){
- const wrap=document.getElementById('facerPanel');if(!wrap)return;
- const list=document.getElementById('facerList');const meta=document.getElementById('facerMeta');
- if(!state.facerOpen){wrap.hidden=true;return;}
- wrap.hidden=false;
- const F=window.__ETO_FACERS||[];const S=window.__ETO_STRATS||[];const st=state.facers||{};
- const alive=F.filter(f=>!(st[f.id]||{}).broken).length;
- meta.textContent=`存活 ${alive} 位 · 已破壁 ${state.facerBroken||0} 位 · 失手 ${state.facerFail||0} 次`;
- list.innerHTML=F.map(f=>{
-  const s=st[f.id]||{};const hint=s.hint?f.hint:'尚未发现可用的迹象。派人盯住他，或者等他自己露出破绽。';
-  return `<article class="facer-card ${s.broken?'broken':''}"><h3>${f.name}</h3><span class="fr-role">${f.role}</span><p class="fr-open"><b>公开战略</b> · ${f.open}</p><p class="fr-hint ${s.hint?'':'none'}">${hint}</p>${s.broken?'<span class="fr-done">✓ 已破壁</span>':`<button class="fr-act" data-break="${f.id}">宣布破壁${s.tries?'（已失手 '+s.tries+' 次）':''}</button>`}</article>`;
- }).join('');
- list.querySelectorAll('[data-break]').forEach(b=>{b.onclick=()=>openBreakDialog(b.dataset.break);});
-}
-function openBreakDialog(fid){
- const F=window.__ETO_FACERS||[];const S=window.__ETO_STRATS||[];const f=F.find(x=>x.id===fid);if(!f)return;
- const d=document.getElementById('eventDialog');
- const src=document.getElementById('eventSource'),day=document.getElementById('eventDay'),reg=document.getElementById('eventRegion');
- if(src)src.textContent='ETO 破壁行动';if(day)day.textContent=`第 ${state.day} 日`;if(reg)reg.textContent='BRAKER';
- document.getElementById('eventTitle').textContent='宣布破壁：'+f.name;
- document.getElementById('eventDescription').textContent='你要当众指出他的真实战略。猜对，他的计划从此作废，人类防线出现缺口；猜错，他会被证明清白，联合调查将加速逼近我们。';
- const sym=document.getElementById('eventSymbol');if(sym)sym.innerHTML='';
- const box=document.getElementById('eventOptions');
- box.innerHTML=S.map(s=>`<button class="event-choice" data-strat="${s.id}"><b>${s.name}</b><span>${s.desc}</span></button>`).join('')+'<button class="event-choice" data-strat="__cancel"><b>暂不破壁</b><span>继续观察，等他露出更多破绽。</span></button>';
- box.querySelectorAll('[data-strat]').forEach(b=>{b.onclick=()=>{d.close();if(b.dataset.strat!=='__cancel')resolveBreak(fid,b.dataset.strat);};});
- const fn=document.getElementById('eventFootnote');if(fn)fn.textContent='时间已暂停 · 作出选择后恢复行动';
- if(!d.open)d.showModal();
-}
-function resolveBreak(fid,strat){
- const F=window.__ETO_FACERS||[];const S=window.__ETO_STRATS||[];const f=F.find(x=>x.id===fid);const st=(state.facers||{})[fid];
- if(!f||!st||st.broken)return;
- if(!st.hint&&state.insight>=15){state.insight-=15;}
- st.tries=(st.tries||0)+1;
- const name=(S.find(s=>s.id===strat)||{}).name||strat;
- if(f.real===strat){
-  st.broken=true;state.facerBroken=(state.facerBroken||0)+1;
-  state.counter=Math.max(0,state.counter-12);
-  state.protocol=Math.max(0,state.protocol-6);
-  state.insight+=20;state.purity=Math.min(100,state.purity+4);
-  game.log(`破壁成功：${f.name}的真实战略是「${name}」，其计划自此作废。`,'event');
-  if(game.facerAlive()===0){game.log('四位面壁者全部被破壁，行星防御理事会的计划彻底瓦解。','event');state.counter=Math.max(0,state.counter-8);}
- }else{
-  state.facerFail=(state.facerFail||0)+1;
-  const pen=6+st.tries*3;
-  state.counter=Math.min(100,state.counter+pen);
-  state.exposureMod+=4;
-  st.hint=true;
-  game.log(`破壁失手：${f.name}的真实战略并非「${name}」，他借此证明了自己的清白，并交出了新的线索。`,'event');
- }
- render();renderFacerPanel();
-}
 function renderIntel(){
  $('#intelContext').textContent=`${faction().name} · 第 ${state.day} 日`;
  $('#actionTimeline').innerHTML=window.ETOTimeline?.chart(state,faction().goal)||'';
  const members=game.members();setText($('#memberTotal .member-value'),members.total.toLocaleString('zh-CN'));setText($('#memberNet'),members.days?`近 ${members.days} 日净增 ${members.net>=0?'+':''}${members.net.toLocaleString('zh-CN')} 人`:'成员从建立联系后逐日招募');$('#memberComposition').innerHTML=window.ETOModel.Members.roles.map(k=>`<div class="member-role ${k}"><div><span>${window.ETOModel.Members.labels[k]}</span><strong>${members.counts[k].toLocaleString('zh-CN')}<small>人</small></strong></div><div class="member-role-track"><i style="width:${members.total?members.counts[k]/members.total*100:0}%"></i></div></div>`).join('');const partners=game.collaborators();$('#researchPartners').hidden=!partners.length;$('#researchPartners').innerHTML=partners.map(p=>`<span>研究合作者</span><b>${p.title}${p.name}</b><span>不计入正式成员</span>`).join('');
- if(typeof renderFacerPanel==='function')renderFacerPanel();
- const rows=[[faction().goal,`${state.protocol.toFixed(1)}%`],['支部网络',`${game.activeIds().length} 处 · ${game.continents()} 大洲`],['联合调查',`${state.counter.toFixed(1)}% · ${['线索分散','通讯监听','策反渗透','据点突袭','古筝行动'][state.pcoStage]||'线索分散'}`],['组织暴露',`${game.exposure().toFixed(1)} / 100`],['智子监视',`${(state.sophon||0).toFixed(0)} / 80`],['面壁者',!state.facerOpen?'尚未公布':`4 位 · 已破壁 ${(state.facerBroken||0)} 位`],['破壁战绩',!state.facerOpen?'—':`成功 ${state.facerBroken||0} · 失手 ${state.facerFail||0}`]];
+
+ const rows=[[faction().goal,`${state.protocol.toFixed(1)}%`],['支部网络',`${game.activeIds().length} 处 · ${game.continents()} 大洲`],['联合调查',`${state.counter.toFixed(1)}% · ${['线索分散','通讯监听','策反渗透','据点突袭','古筝行动'][state.pcoStage]||'线索分散'}`],['组织暴露',`${game.exposure().toFixed(1)} / 100`],['智子监视',`${(state.sophon||0).toFixed(0)} / 80`]];
  $('#intelSummary').innerHTML=rows.map(([k,v])=>`<div class="summary-row"><span>${k}</span><b>${v}</b></div>`).join('');
  $('#fullLog').innerHTML=state.logs.length?state.logs.map(l=>`<div class="log-row"><time>第 ${l.day} 日</time><span>${esc(l.message.replace(/洞见|组织经费/g, '组织资源').replace(/经费/g, '资源').replace(/成员引荐/g, '玩家聚会').replace(/^(?:加点完成|行动已推行|演化)：/, '推行：').replace(/支部上线，开始贡献资源与.+。$/, '支部成立。').replace(/建立第一处联系。.+行动开始。$/, '建立了第一处联系。').replace(/^([^：]+)：([^：]+)：(.+)$/, '$1 · $2 · $3'))}</span></div>`).join(''):'<p class="archive-empty">暂无行动记录</p>';
 }
