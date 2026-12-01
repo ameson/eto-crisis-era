@@ -1929,6 +1929,52 @@ main{flex:none!important;height:auto!important;min-height:0!important;display:bl
 .stat>strong{font-size:17px!important}
 }
 </style>
+<style id="mobile-rig">
+/* v6.1 手机端可用性修复：底部操作栏固定在视口下方，中间内容可滚动，地图不抢纵向手势 */
+@media (max-width: 820px){
+  html,body{
+    height:auto!important;min-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch;
+  }
+  .app-shell{
+    display:flex!important;flex-direction:column!important;
+    height:auto!important;min-height:100svh!important;max-height:none!important;
+    overflow:visible!important;padding:0 8px!important;
+    padding-bottom:calc(var(--hud-h,124px) + 14px + env(safe-area-inset-bottom))!important;
+  }
+  .app-shell>.topbar{
+    order:1;flex:0 0 auto;position:sticky!important;top:0;z-index:80;
+    background:linear-gradient(180deg,#060f14fa,#060f14ee)!important;backdrop-filter:blur(12px);
+  }
+  .app-shell>.news-strip{order:2;flex:0 0 auto}
+  .app-shell>main{order:3;flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:visible!important}
+  .app-shell>.command-deck.global-hud{
+    order:4;flex:0 0 auto;
+    position:fixed!important;left:0;right:0;bottom:0;z-index:90;
+    margin:0!important;height:auto!important;max-height:42svh;overflow:auto;
+    padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important;
+    background:linear-gradient(180deg,#060f14e8,#060f14fb 22%)!important;
+    backdrop-filter:blur(14px);border-top:1px solid #3d6a6555;
+  }
+  .app-shell>.screen-ruler{display:none!important}
+
+  main,.world-view{height:auto!important;min-height:0!important;overflow:visible!important}
+  .world-view:not([hidden]){display:flex!important;flex-direction:column!important;grid-template-rows:none!important;gap:8px!important}
+  .map-column{height:auto!important;min-height:0!important;flex:0 0 auto!important}
+  .map-panel{height:min(42svh,340px)!important;min-height:220px!important;flex:none!important}
+  .map-stage{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important;touch-action:pan-y!important}.action-deck{margin-top:8px!important}
+  #earthCanvas,#worldMap{touch-action:pan-y!important}
+
+  .sidebar{height:auto!important;min-height:0!important;overflow:visible!important;width:100%!important;position:relative!important}
+  .sidebar .region-panel{height:auto!important;min-height:0!important;overflow:visible!important}
+  .rail-pane,.organization-pane{height:auto!important;overflow:visible!important}
+
+  dialog{max-height:calc(100svh - 16px)!important}
+  .event-dialog,.help-dialog,.end-dialog,.confirm-dialog{width:calc(100vw - 14px)!important;max-width:calc(100vw - 14px)!important}
+  .toast{bottom:calc(var(--hud-h,124px) + 16px)!important}
+}
+</style>
 </head>
 <body class="ui-booting" data-notation="surface">
 <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -4607,6 +4653,25 @@ state.paused=true;render();requestAnimationFrame(frame);
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fit);}else{fit();}
   window.addEventListener('resize',fit,{passive:true});
   if(mq.addEventListener){mq.addEventListener('change',fit);}else if(mq.addListener){mq.addListener(fit);}
+})();
+</script>
+<script id="mobile-rig-js">
+(function(){
+  var mq = window.matchMedia('(max-width: 820px)');
+  var root = document.documentElement;
+  function sync(){
+    var hud = document.querySelector('.app-shell > .command-deck.global-hud');
+    if(hud && mq.matches){
+      var h = Math.round(hud.getBoundingClientRect().height);
+      if(h > 0 && h < window.innerHeight * 0.6){ root.style.setProperty('--hud-h', h + 'px'); }
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', sync); }
+  sync();
+  window.addEventListener('resize', sync);
+  window.addEventListener('orientationchange', function(){ setTimeout(sync, 260); });
+  [400, 1200, 2600, 5000].forEach(function(t){ setTimeout(sync, t); });
+  if(window.visualViewport){ window.visualViewport.addEventListener('resize', sync); }
 })();
 </script>
 </body></html>
