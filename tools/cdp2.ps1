@@ -1,4 +1,4 @@
-param([string]$Js,[string]$Shot,[switch]$Start,[switch]$Stop,[switch]$Reload)
+param([string]$Js,[string]$Shot,[switch]$Start,[switch]$Stop,[switch]$Reload,[switch]$Mobile,[int]$W=390,[int]$H=844)
 $ErrorActionPreference = 'Stop'
 $chrome = "C:\Users\ameso\AppData\Local\Google\Chrome\Application\chrome.exe"
 $dir = "D:\Projects\ETO-Crisis-Era"
@@ -41,6 +41,12 @@ function Send-Cdp([string]$method, $params) {
     $msg = $sb.ToString() | ConvertFrom-Json
     if ($msg.id -eq $id) { return $msg }
   }
+}
+if ($Mobile) {
+  Send-Cdp "Emulation.setDeviceMetricsOverride" @{ width = $W; height = $H; deviceScaleFactor = 3; mobile = $true } | Out-Null
+  Send-Cdp "Emulation.setTouchEmulationEnabled" @{ enabled = $true; maxTouchPoints = 5 } | Out-Null
+  Send-Cdp "Page.reload" @{ ignoreCache = $true } | Out-Null
+  Start-Sleep -Seconds 10
 }
 if ($Reload) {
   $hook = "window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String(e.message)+' @'+String(e.lineno)+':'+String(e.colno))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('rej:'+String((e.reason&&e.reason.stack)||e.reason))});"
