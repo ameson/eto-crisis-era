@@ -4,9 +4,20 @@
 
 ## 在线试玩
 
-https://ameson.github.io/eto-crisis-era/
+| 站点 | 地址 | 发布方式 |
+| --- | --- | --- |
+| Cloudflare Pages | https://eto-crisis-era.pages.dev/ | 手动 `wrangler pages deploy .deploy`（见下） |
+| GitHub Pages | https://ameson.github.io/eto-crisis-era/ | push 到 main 自动发布 |
 
-GitHub Pages，源为根目录 `index.html`（由 `tools/build.ps1` 从 `src/game.html` 复制）。push 到 main 后自动重新发布。服务器已开 gzip，14.7 MB 传输量约 9.7 MB。
+两站内容一致：根目录 `index.html`（由 `tools/build.ps1` 从 `src/game.html` 复制）。14.7 MB 经 gzip / brotli 压到约 9.7 MB。
+
+Cloudflare 发布命令（需要 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID` 环境变量）：
+
+```powershell
+.\tools\build.ps1
+Copy-Item index.html .deploy\index.html -Force
+npx wrangler pages deploy .deploy --project-name=eto-crisis-era --branch=main --commit-dirty=true
+```
 
 ## 运行
 
