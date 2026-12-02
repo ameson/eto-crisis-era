@@ -14,3 +14,4 @@ src/js/
 
 # 手工备份，只在本地保留，不入库
 src/*.before-*
+.deploy-vr/

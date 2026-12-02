@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#05070b" />
+<title>三体世界 · 文明存续</title>
+<style>
+:root{
+  --bg:#05070b;
+  --fg:#e6e0d2;
+  --dim:#7b7568;
+  --amber:#e8a24a;
+  --amber-dim:#8a5f2a;
+  --red:#c8402c;
+  --ice:#6f9fd8;
+  --green:#8fd0a8;
+  --line:rgba(232,162,74,.18);
+  --mono:"Courier New",ui-monospace,Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--mono);overflow:hidden}
+body{user-select:none}
+#app{height:100dvh;max-width:540px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden}
+
+/* 顶栏 */
+#hdr{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:1px;color:var(--dim)}
+#hdr b{color:var(--fg);font-weight:400;letter-spacing:1px;font-size:12px}
+#eraLabel{font-size:12px;letter-spacing:3px;color:var(--amber)}
+#eraLabel.chaos{color:var(--ice)}
+#eraLabel.flame{color:var(--red)}
+#eraLabel.triple{color:#fff}
+
+/* 天空 */
+#sky{position:relative;flex:1;min-height:0;overflow:hidden;background:#05070b;transition:background 1.1s ease}
+#sky.era-stable{background:radial-gradient(120% 90% at 50% 8%,#3a1f0a 0%,#170d08 42%,#06070b 78%)}
+#sky.era-chaos{background:radial-gradient(120% 90% at 50% 12%,#101b2c 0%,#0a0f18 50%,#04060a 85%)}
+#sky.era-flame{background:radial-gradient(120% 95% at 50% 6%,#5c1405 0%,#2a0a05 45%,#08060a 80%)}
+#sky.era-triple{background:radial-gradient(120% 95% at 50% 4%,#7a2c08 0%,#3d0f04 42%,#0a0708 78%)}
+#stars{position:absolute;inset:0;opacity:.5;transition:opacity 1s ease}
+#sky.era-stable #stars{opacity:.12}
+#sky.era-flame #stars{opacity:.05}
+#stars i{position:absolute;width:1px;height:1px;background:#cfd8e8;border-radius:50%}
+
+.sun{position:absolute;border-radius:50%;transition:all 1.1s cubic-bezier(.4,0,.2,1);will-change:transform,opacity}
+#sun1{width:88px;height:88px;left:50%;top:16%;margin-left:-44px;background:radial-gradient(circle at 40% 38%,#fff3d0,#e8a24a 55%,#a55f16 100%);box-shadow:0 0 60px 18px rgba(232,162,74,.32),0 0 140px 60px rgba(232,162,74,.12)}
+#sun2,#sun3{width:0;height:0;opacity:0}
+#sky.era-chaos #sun1{width:26px;height:26px;margin-left:-13px;top:10%;opacity:.35;background:radial-gradient(circle at 40% 40%,#dfe9f7,#6f9fd8 60%,#1c3a5e);box-shadow:0 0 40px 8px rgba(111,159,216,.16)}
+#sky.era-flame #sun1{width:130px;height:130px;margin-left:-65px;top:8%;opacity:1;background:radial-gradient(circle at 45% 40%,#fff0c8,#e05a22 50%,#7d1c05 100%);box-shadow:0 0 90px 30px rgba(200,64,44,.35)}
+#sky.era-triple #sun1{width:110px;height:110px;margin-left:-55px;top:12%;opacity:1;background:radial-gradient(circle at 50% 45%,#ffffff,#ffe2a8 45%,#ff9a3c 100%);box-shadow:0 0 120px 50px rgba(255,214,150,.4)}
+#sky.era-flame #sun2,#sky.era-flame #sun3{opacity:.85;background:radial-gradient(circle at 45% 40%,#ffd9a0,#d24a18 60%,#6d1604)}
+#sky.era-flame #sun2{width:72px;height:72px;left:16%;top:28%;box-shadow:0 0 60px 16px rgba(210,74,24,.3)}
+#sky.era-flame #sun3{width:60px;height:60px;right:14%;top:20%;box-shadow:0 0 50px 14px rgba(210,74,24,.28)}
+#sky.era-triple #sun2{width:104px;height:104px;left:calc(50% - 44px);top:14%;opacity:.9;background:radial-gradient(circle at 48% 45%,#fff,#ffcf8a 50%,#ff8b2e);box-shadow:0 0 100px 40px rgba(255,200,130,.35)}
+#sky.era-triple #sun3{width:96px;height:96px;left:calc(50% - 58px);top:11%;opacity:.85;background:radial-gradient(circle at 52% 45%,#fff,#ffdca0 55%,#ffa040);box-shadow:0 0 90px 34px rgba(255,210,140,.3)}
+
+#ground{position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(to top,#120b07 0%,#1d1109 40%,rgba(29,17,9,0) 100%);transition:background 1s ease}
+#sky.era-chaos #ground{background:linear-gradient(to top,#070c14 0%,#0c1420 40%,rgba(12,20,32,0) 100%)}
+#sky.era-flame #ground{background:linear-gradient(to top,#1b0703 0%,#2b0c05 40%,rgba(43,12,5,0) 100%)}
+
+#city{position:absolute;left:0;right:0;bottom:5%;height:86px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 24px}
+#city i{display:block;width:8px;border-radius:1px 1px 0 0;background:linear-gradient(to top,rgba(232,162,74,.55),rgba(232,162,74,.06));transition:height .85s cubic-bezier(.4,0,.2,1),background .6s ease}
+#city.dried i{background:linear-gradient(to top,rgba(150,150,160,.32),rgba(150,150,160,.04))}
+#city.transit i{opacity:.5}
+
+/* 预报 */
+#forecast{flex:none;display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);background:rgba(10,12,18,.9);transition:background .5s}
+#forecast .k{font-size:10px;letter-spacing:2px;color:var(--dim)}
+#forecast .v{font-size:14px;letter-spacing:2px;color:var(--amber)}
+#forecast .c{margin-left:auto;font-size:10px;color:var(--dim);letter-spacing:1px}
+#forecast.danger{background:rgba(42,10,10,.72)}
+#forecast.danger .v{color:#e8705a}
+
+/* 数据 */
+#stats{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);background:#070910}
+#stats>div{padding:8px 6px;text-align:center;border-right:1px solid var(--line);min-width:0}
+#stats>div:last-child{border-right:0}
+#stats b{display:block;font-size:18px;font-weight:400;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:0}
+#stats span{display:block;margin-top:2px;font-size:9px;letter-spacing:1px;color:var(--dim)}
+#popVal.low{color:var(--red)}
+#modeVal.active{color:var(--amber)}
+#modeVal.dried{color:var(--ice)}
+
+/* 操作 */
+#acts{flex:none;display:grid;grid-template-columns:1.3fr 1fr;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#070910}
+.act{min-width:0;min-height:52px;border:1px solid var(--amber-dim);background:rgba(232,162,74,.06);color:var(--fg);font-family:var(--mono);font-size:14px;letter-spacing:1px;cursor:pointer;transition:background .18s,border-color .18s;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.act.primary{background:rgba(232,162,74,.14);border-color:var(--amber);color:#ffe4b8}
+.act:active:not(:disabled){background:rgba(232,162,74,.26)}
+.act:disabled{opacity:.34}
+.act.ghost{color:var(--dim);border-color:rgba(123,117,104,.35);background:transparent;font-size:12px}
+
+/* 日志 */
+#log{flex:none;height:52px;padding:6px 14px;font-size:10px;line-height:1.6;letter-spacing:.3px;color:var(--dim);overflow:hidden;background:#04060a;border-top:1px solid rgba(232,162,74,.08)}
+#log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.45}
+#log div:first-child{opacity:1;color:#b9b2a2}
+#log em{font-style:normal;color:var(--amber)}
+#log em.bad{color:#e8705a}
+#log em.good{color:var(--green)}
+
+/* 遮罩层（事件 / 代际 / 结局通用） */
+.veil{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:26px 22px calc(26px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 26%,#0b0f18 0%,#05070b 55%,#020305 100%);z-index:20;animation:fadein .35s ease;overflow:auto}
+.veil.on{display:flex}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.veil .eyebrow{font-size:10px;letter-spacing:4px;color:var(--dim);margin-bottom:14px}
+.veil h1{font-size:24px;font-weight:400;letter-spacing:4px;line-height:1.6;margin-bottom:14px}
+.veil p{font-size:12px;line-height:1.95;color:#a49c8c;margin-bottom:12px}
+.veil .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.veil .opt{text-align:left;padding:13px 15px;border:1px solid rgba(232,162,74,.32);background:rgba(232,162,74,.05);color:var(--fg);font-family:var(--mono);min-height:56px;cursor:pointer}
+.veil .opt b{display:block;font-size:14px;font-weight:400;letter-spacing:1px;margin-bottom:5px;color:#ffe4b8}
+.veil .opt span{display:block;font-size:11px;color:var(--dim);line-height:1.6;letter-spacing:.3px}
+.veil .opt:active{background:rgba(232,162,74,.18)}
+.veil .stat-line{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 6px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10px;color:var(--dim);text-align:center}
+.veil .stat-line b{display:block;color:var(--fg);font-weight:400;font-size:16px;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hdr">
+    <div><b id="yearLabel">第 1 年</b></div>
+    <div id="eraLabel">恒 纪 元</div>
+    <div><b id="lvlLabel">等级 I</b></div>
+  </header>
+
+  <div id="sky" class="era-stable">
+    <div id="stars"></div>
+    <div class="sun" id="sun1"></div>
+    <div class="sun" id="sun2"></div>
+    <div class="sun" id="sun3"></div>
+    <div id="ground"></div>
+    <div id="city"></div>
+  </div>
+
+  <div id="forecast">
+    <span class="k">明年</span>
+    <span class="v" id="fcVal">恒纪元</span>
+    <span class="c" id="fcConf">可信度 45%</span>
+  </div>
+
+  <div id="stats">
+    <div><b id="popVal">100</b><span>万人</span></div>
+    <div><b id="techVal">0.0</b><span id="techCap">科技 / 13</span></div>
+    <div><b id="modeVal" class="active">浸泡</b><span>文明状态</span></div>
+  </div>
+
+  <div id="acts">
+    <button class="act primary" id="btnMain">开始脱水</button>
+    <button class="act ghost" id="btnHold">保持浸泡</button>
+  </div>
+
+  <div id="log"></div>
+
+  <!-- 开场引导 -->
+  <div class="veil on" id="introVeil">
+    <div class="eyebrow">三 体 世 界 · 生 存 法 则</div>
+    <h1>你是一个文明的<br />唯一的决策者</h1>
+    <p>每年天上会给一行预报，说明年是什么天气。你只有两个选择：让全族<b style="color:#ffe4b8">浸泡</b>，还是<b style="color:#8fb8d8">脱水</b>。</p>
+    <p>浸泡时族人活着、能研究，一年涨 1 点科技；但预报若是错的，遇上长夜或烈焰，会死掉三到六成人口。</p>
+    <p>脱水几乎没有风险，可人口每年仍在流失，科技也彻底停住。躲得太久，文明会自己枯掉。</p>
+    <p>算清三体问题（科技 13）就能远征离开这个世界。文明毁灭也不要紧，下一代能从地窖里继承一部分记录，接着往下算。</p>
+    <div class="opts">
+      <button class="opt" id="btnStart"><b>开始 · 第 1 号文明</b><span>恒纪元已持续 5 年，天空还算稳定</span></button>
+    </div>
+  </div>
+
+  <!-- 事件层 -->
+  <div class="veil" id="evVeil">
+    <div class="eyebrow" id="evTag">文 明 事 件</div>
+    <h1 id="evTitle">—</h1>
+    <p id="evText">—</p>
+    <div class="opts" id="evOpts"></div>
+  </div>
+
+  <!-- 代际/结局层 -->
+  <div class="veil" id="endVeil">
+    <div class="eyebrow" id="endTag">代 际 结 算</div>
+    <h1 id="endTitle">—</h1>
+    <p id="endText">—</p>
+    <div class="stat-line">
+      <div>存续<b id="endYear">0 年</b></div>
+      <div>科技<b id="endTech">0.0</b></div>
+      <div>人口<b id="endPop">0</b></div>
+    </div>
+    <p id="endHint" style="font-size:11px;color:#6f6a5e;margin-top:10px"></p>
+    <div class="opts" id="endOpts"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 常量 ================= */
+var CFG = {
+  techGoal : 13,    // 科技目标
+  genYears : 24,    // 一代上限
+  maxGen   : 5,     // 最多几代
+  popStart : 100,
+  popCap   : 200,
+  keepRate : 0.50,  // 毁灭后科技保留比例
+  fcBase   : 0.42,  // 预报基础准确率
+  fcPerTech: 0.035
+};
+
+var ERAS = {
+  stable:{name:'恒纪元', cls:'stable'},
+  chaos :{name:'长夜',   cls:'chaos'},
+  flame :{name:'烈焰',   cls:'flame'},
+  triple:{name:'三日凌空',cls:'triple'}
+};
+
+/* ================= 状态 ================= */
+var G = {
+  gen:1, year:1, pop:CFG.popStart, tech:0,
+  mode:'active', transitTo:null, transitLeft:0,
+  era:'stable', eraNext:'chaos', eraLeft:5,
+  forecast:'stable', conf:45,
+  shield:false, genForecast:0, genShelter:0, genPop:0,
+  heritage:{forecast:0, shelter:0, pop:0},
+  lastEventYear:0, over:null, log:[]
+};
+
+var $ = function(id){ return document.getElementById(id); };
+var rnd = Math.random;
+var clamp = function(v,a,b){ return Math.max(a, Math.min(b,v)); };
+var VIS = 0; // 视觉倍率
+
+/* ================= 星空 ================= */
+(function(){
+  var html='';
+  for(var i=0;i<70;i++){
+    html += '<i style="left:'+(rnd()*100).toFixed(2)+'%;top:'+(rnd()*60).toFixed(2)+'%;opacity:'+(0.3+rnd()*0.7).toFixed(2)+'"></i>';
+  }
+  $('stars').innerHTML = html;
+})();
+
+/* ================= 城市 ================= */
+(function(){
+  var hs=[14,22,10,26,16,22,12,20,15,24,11], html='';
+  for(var i=0;i<hs.length;i++) html += '<i data-h="'+hs[i]+'" style="height:'+hs[i]+'px"></i>';
+  $('city').innerHTML = html;
+})();
+
+/* ================= 天象 ================= */
+function rollNext(prev){
+  var r = rnd();
+  if(prev === 'stable'){
+    if(r < 0.04) return 'triple';
+    if(r < 0.18) return 'flame';
+    if(r < 0.86) return 'chaos';
+    return 'stable';
+  }
+  if(r < 0.03) return 'triple';
+  if(r < 0.11) return 'flame';
+  if(r < 0.78) return 'stable';
+  return 'chaos';
+}
+function eraLen(e){
+  var r = rnd();
+  if(e === 'stable') return 3 + Math.floor(r*5);
+  if(e === 'chaos')  return 1 + Math.floor(r*4);
+  if(e === 'flame')  return 1 + (r < 0.22 ? 1 : 0);
+  return 1;
+}
+
+/* ================= 预报（针对明年） ================= */
+function makeForecast(){
+  var acc = clamp(CFG.fcBase + G.tech*CFG.fcPerTech + G.heritage.forecast + G.genForecast*0.08, 0.40, 0.95);
+  var truth = G.eraNext, shown = truth;
+  if(rnd() > acc){
+    var others = ['stable','chaos','flame','triple'].filter(function(e){ return e !== truth; });
+    shown = others[Math.floor(rnd()*others.length)];
+    if(rnd() < 0.5) shown = (rnd() < 0.5) ? 'chaos' : 'flame';
+  }
+  G.forecast = shown;
+  G.conf = Math.round(acc*100);
+}
+
+/* ================= 结算 ================= */
+function settle(mode, era){
+  var rate = 0, techGain = 0;
+  var sheltered = (G.tech >= 9);
+  var soft = 1 - Math.min(0.6, G.heritage.shelter + G.genShelter*0.18);
+
+  if(mode === 'active'){
+    if(era === 'stable'){ rate = 0.060; techGain = (G.pop < 20) ? 0.5 : 1; }
+    else if(era === 'chaos'){ rate = -0.24; }
+    else if(era === 'flame'){ rate = -0.45; }
+    else { rate = -0.65; }
+  } else if(mode === 'dried'){
+    if(era === 'stable'){ rate = -0.012; }
+    else if(era === 'chaos'){ rate = -0.035; }
+    else if(era === 'flame'){ rate = sheltered ? -0.10*soft : -0.10; }
+    else { rate = sheltered ? -0.38*soft : -0.38; }
+  } else {
+    if(era === 'stable'){ rate = -0.015; }
+    else if(era === 'chaos'){ rate = -0.30; }
+    else if(era === 'flame'){ rate = -0.52; }
+    else { rate = -0.70; }
+  }
+
+  if(G.shield && rate < -0.1){ rate = rate * 0.5; G.shield = false; }
+
+  var before = G.pop;
+  G.pop = clamp(G.pop * (1 + rate), 0, CFG.popCap);
+  if(techGain > 0) G.tech = Math.min(CFG.techGoal, G.tech + techGain);
+  return { rate:rate, tech:techGain, before:before };
+}
+
+/* ================= 日志 ================= */
+function log(html){
+  G.log.unshift(html);
+  if(G.log.length > 3) G.log.pop();
+  $('log').innerHTML = G.log.map(function(t){ return '<div>'+t+'</div>'; }).join('');
+}
+
+/* ================= 渲染 ================= */
+function render(){
+  $('yearLabel').textContent = '第 ' + G.gen + ' 号 · 第 ' + G.year + ' 年';
+  var e = ERAS[G.era];
+  var el = $('eraLabel');
+  el.textContent = e.name.split('').join(' ');
+  el.className = e.cls;
+  $('sky').className = 'era-' + e.cls;
+
+  var lv = Math.min(5, 1 + Math.floor(G.tech / 3));
+  $('lvlLabel').textContent = '等级 ' + (['I','II','III','IV','V'][lv-1] || 'I');
+
+  $('popVal').textContent = Math.round(G.pop);
+  $('popVal').className = G.pop < 25 ? 'low' : '';
+  $('techVal').textContent = G.tech.toFixed(1);
+
+  var mv = $('modeVal');
+  if(G.mode === 'active'){ mv.textContent = '浸泡'; mv.className = 'active'; }
+  else if(G.mode === 'dried'){ mv.textContent = '脱水'; mv.className = 'dried'; }
+  else { mv.textContent = '过渡中'; mv.className = ''; }
+
+  var box = $('city');
+  box.className = G.mode === 'dried' ? 'dried' : (G.mode === 'transit' ? 'transit' : '');
+  var hs = [14,22,10,26,16,22,12,20,15,24,11];
+  Array.prototype.forEach.call(box.children, function(n,i){
+    n.style.height = (G.mode === 'dried' ? 5 : hs[i]) + 'px';
+  });
+
+  var fx = ERAS[G.forecast];
+  $('fcVal').textContent = fx.name;
+  $('fcVal').style.color = (G.forecast === 'stable') ? 'var(--amber)' : (G.forecast === 'chaos' ? 'var(--ice)' : 'var(--red)');
+  $('fcConf').textContent = '可信度 ' + G.conf + '%';
+  $('forecast').className = (G.forecast === 'stable') ? '' : 'danger';
+
+  var main = $('btnMain'), hold = $('btnHold');
+  if(G.over){ main.disabled = true; hold.disabled = true; return; }
+  main.disabled = false; hold.disabled = false;
+  if(G.mode === 'transit'){
+    main.textContent = '过渡中…';
+    main.disabled = true;
+    hold.textContent = '继续（' + (G.transitTo === 'dried' ? '脱水' : '浸泡') + '中）';
+    hold.disabled = false;
+    return;
+  }
+  if(G.mode === 'active'){
+    main.textContent = '开始脱水';
+    hold.textContent = '保持浸泡';
+  } else {
+    main.textContent = '开始浸泡';
+    hold.textContent = '保持脱水';
+  }
+}
+
+/* ================= 随机事件 ================= */
+var EVENTS = [
+  {
+    title:'沙暴掩埋脱水仓',
+    text:'西侧三万具胶囊被沙丘吞没，族人守在风暴外面，等它停。',
+    a:{label:'抢挖胶囊', desc:'损失 10% 人口，保住大半族人', fx:{pop:-0.10}},
+    b:{label:'保住档案', desc:'科技 -1.5，但人口不损', fx:{tech:-1.5}}
+  },
+  {
+    title:'观测站发现新周期',
+    text:'一位老观测员在三颗太阳的轨迹里找到了一段重复。',
+    a:{label:'立刻验算', desc:'科技 +2', fx:{tech:2}},
+    b:{label:'加固观测站', desc:'本代预报可信度 +8%', fx:{forecast:1}}
+  },
+  {
+    title:'族人抗拒脱水',
+    text:'年轻的一代挤在浸泡池边，说他们宁可看太阳，也不要再睡进石头里。',
+    a:{label:'顺他们的意', desc:'人口 +6%，今年保持浸泡', fx:{pop:0.06}},
+    b:{label:'强制脱水', desc:'人口 -14%，秩序保住', fx:{pop:-0.14}}
+  },
+  {
+    title:'地下暗河',
+    text:'钻井在三千米深处打通了一条水脉。',
+    a:{label:'立刻引水', desc:'人口 +14%', fx:{pop:0.14}},
+    b:{label:'封存备用', desc:'获得一次灾害减半护盾', fx:{shield:1}}
+  },
+  {
+    title:'古代石碑出土',
+    text:'碑上刻着一种文字，比我们最早的记录还要古老。',
+    a:{label:'破译文字', desc:'科技 +2.5', fx:{tech:2.5}},
+    b:{label:'原样保存', desc:'本代结束科技保留 +10%', fx:{keep:1}}
+  },
+  {
+    title:'耀斑提前预警',
+    text:'太阳表面裂开一道口子，还有两年就会扫过来。',
+    a:{label:'全族加速脱水', desc:'人口 +4%，立刻进入脱水准备', fx:{pop:0.04, dry:1}},
+    b:{label:'加筑地下层', desc:'本代掩体效果 +18%', fx:{shelter:1}}
+  }
+];
+
+function maybeEvent(){
+  if(G.over || G.gen >= 99) return false;
+  if(G.year - G.lastEventYear < 6) return false;
+  if(rnd() > 0.42) return false;
+  G.lastEventYear = G.year;
+  showEvent(EVENTS[Math.floor(rnd()*EVENTS.length)]);
+  return true;
+}
+
+function showEvent(ev){
+  $('evTitle').textContent = ev.title;
+  $('evText').textContent = ev.text;
+  var box = $('evOpts');
+  box.innerHTML = '';
+  [ev.a, ev.b].forEach(function(o){
+    var btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = '<b>'+o.label+'</b><span>'+o.desc+'</span>';
+    btn.onclick = function(){ applyEvent(o.fx); };
+    box.appendChild(btn);
+  });
+  $('evVeil').classList.add('on');
+}
+
+function applyEvent(fx){
+  if(fx.pop)    G.pop = clamp(G.pop*(1+fx.pop), 0, CFG.popCap);
+  if(fx.tech)   G.tech = clamp(G.tech + fx.tech, 0, CFG.techGoal);
+  if(fx.shield) G.shield = true;
+  if(fx.forecast) G.genForecast += 1;
+  if(fx.shelter)  G.genShelter += 1;
+  if(fx.keep)     G.keepBonus = (G.keepBonus||0) + 0.10;
+  if(fx.dry && G.mode === 'active'){
+    G.transitTo = 'dried'; G.transitLeft = 1; G.mode = 'transit';
+  }
+  $('evVeil').classList.remove('on');
+  log('<em>' + '事件已处理' + '</em>');
+  checkEnd();
+  render();
+  if(!G.over){
+    // 事件之后给下一年的预报
+    makeForecast();
+    render();
+  }
+}
+
+/* ================= 推进一年 ================= */
+function step(switching){
+  if(G.over) return;
+  if($('evVeil').classList.contains('on')) return;
+
+  if(switching && G.mode !== 'transit'){
+    G.transitTo = (G.mode === 'active') ? 'dried' : 'active';
+    G.transitLeft = 1;
+    G.mode = 'transit';
+  }
+
+  var res = settle(G.mode, G.era);
+  var dPop = Math.round(G.pop - res.before);
+  var cls = res.rate >= 0 ? 'good' : 'bad';
+  var msg = '<em class="'+cls+'">' + ERAS[G.era].name + '</em> 人口 ' + (dPop>=0?'+':'') + dPop + ' 万';
+  if(res.tech > 0) msg += ' · 科技 +' + res.tech.toFixed(1);
+  if(res.rate <= -0.3) msg += ' · 未能躲过';
+  log(msg);
+
+  if(G.mode === 'transit'){
+    G.transitLeft--;
+    if(G.transitLeft <= 0){ G.mode = G.transitTo; G.transitTo = null; }
+  }
+
+  G.eraLeft--;
+  if(G.eraLeft <= 0){
+    G.era = G.eraNext;
+    G.eraNext = rollNext(G.era);
+    G.eraLeft = eraLen(G.era);
+  }
+
+  G.year++;
+  makeForecast();
+  render();
+
+  if(checkEnd()) return;
+  if(maybeEvent()) return;
+  render();
+}
+
+/* ================= 结束判定 ================= */
+function checkEnd(){
+  if(G.over) return true;
+
+  if(G.tech >= CFG.techGoal){ G.over = 'win'; showWin(); return true; }
+
+  if(G.pop < 10){
+    G.over = 'dead';
+    showGenEnd('dead');
+    return true;
+  }
+  if(G.year > CFG.genYears){
+    G.over = 'timeout';
+    showGenEnd('timeout');
+    return true;
+  }
+  return false;
+}
+
+function showWin(){
+  $('endTag').textContent = '结 局 · 远 征';
+  $('endTitle').textContent = '三体问题无解';
+  $('endText').textContent = '我们终于算清了那三颗太阳的轨道：不存在任何稳定的解。这个世界注定在某一天被吞没。于是我们不再向天空祈求恒纪元，我们把文明送上星海。第 ' + G.gen + ' 号文明，是第一支离开这个世界的舰队。';
+  $('endYear').textContent = G.year + ' 年';
+  $('endTech').textContent = G.tech.toFixed(1);
+  $('endPop').textContent = Math.round(G.pop) + ' 万';
+  $('endHint').textContent = '';
+  $('endOpts').innerHTML = '';
+  var b = document.createElement('button');
+  b.className = 'opt';
+  b.innerHTML = '<b>再来一次</b><span>从第 1 号文明重新开始</span>';
+  b.onclick = function(){ location.reload(); };
+  $('endOpts').appendChild(b);
+  $('endVeil').classList.add('on');
+}
+
+function showGenEnd(type){
+  var keep = G.tech * (CFG.keepRate + (G.keepBonus||0));
+  keep = Math.round(keep*2)/2;
+
+  if(type === 'dead'){
+    $('endTag').textContent = '第 ' + G.gen + ' 号 文 明 毁 灭';
+    $('endTitle').textContent = '没有族人活到下一个恒纪元';
+    $('endText').textContent = '第 ' + (G.year-1) + ' 年，最后一批脱水仓在高温里裂开。荒原上只留下石头和没有人读得懂的文字。';
+  } else {
+    $('endTag').textContent = '第 ' + G.gen + ' 号 文 明 · 遗 忘';
+    $('endTitle').textContent = '我们忘掉了自己在找什么';
+    $('endText').textContent = '三十年过去，族人仍在脱水与浸泡之间来回。文字丢了一半，观测站塌了，那三颗太阳的轨道还是没算出来。后来的人把这段历史叫作"沉默的一代"。';
+  }
+
+  $('endYear').textContent = (G.year-1) + ' 年';
+  $('endTech').textContent = G.tech.toFixed(1);
+  $('endPop').textContent = Math.round(G.pop) + ' 万';
+  $('endHint').textContent = '残存的记录被封进地窖。第 ' + (G.gen+1) + ' 号文明将从科技 ' + keep.toFixed(1) + ' 处重新开始。';
+
+  var opts = $('endOpts');
+  opts.innerHTML = '';
+
+  if(G.gen >= CFG.maxGen){
+    var b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<b>文明序列终结</b><span>' + CFG.maxGen + ' 代人都没能解开三体问题。这个世界的结局已经写下。</span>';
+    b.onclick = function(){ location.reload(); };
+    opts.appendChild(b);
+    $('endVeil').classList.add('on');
+    return;
+  }
+
+  [
+    {label:'观测传统', desc:'永久：预报可信度 +6%', fx:function(){ G.heritage.forecast += 0.06; }},
+    {label:'地窖工程', desc:'永久：烈焰与三日凌空伤害 -20%', fx:function(){ G.heritage.shelter = Math.min(0.6, G.heritage.shelter + 0.2); }},
+    {label:'生殖习俗', desc:'永久：每代初始人口 +20 万', fx:function(){ G.heritage.pop += 20; }}
+  ].forEach(function(o){
+    var btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = '<b>继承 · ' + o.label + '</b><span>' + o.desc + '</span>';
+    btn.onclick = function(){
+      o.fx();
+      nextGen(keep);
+    };
+    opts.appendChild(btn);
+  });
+
+  $('endVeil').classList.add('on');
+}
+
+function nextGen(keepTech){
+  $('endVeil').classList.remove('on');
+  G.gen++;
+  G.year = 1;
+  G.tech = keepTech;
+  G.pop = clamp(CFG.popStart + G.heritage.pop, 0, CFG.popCap);
+  G.mode = 'active';
+  G.transitTo = null; G.transitLeft = 0;
+  G.era = 'stable'; G.eraLeft = 5;
+  G.eraNext = rollNext('stable');
+  G.shield = false;
+  G.genForecast = 0; G.genShelter = 0; G.keepBonus = 0;
+  G.lastEventYear = 0;
+  G.over = null;
+  G.log = [];
+  makeForecast();
+  log('第 ' + G.gen + ' 号文明 · 从地窖里搬出了旧记录');
+  log('继承科技 ' + keepTech.toFixed(1) + ' 点，恒纪元已持续 5 年');
+  render();
+}
+
+/* ================= 交互 ================= */
+$('btnMain').addEventListener('click', function(){
+  if(G.mode === 'transit') return;
+  step(true);
+});
+$('btnHold').addEventListener('click', function(){
+  step(false);
+});
+$('btnStart').addEventListener('click', function(){
+  $('introVeil').classList.remove('on');
+});
+
+/* ================= 开局 ================= */
+function resetAll(){
+  G.gen = 1; G.year = 1; G.pop = CFG.popStart; G.tech = 0;
+  G.mode = 'active'; G.transitTo = null; G.transitLeft = 0;
+  G.era = 'stable'; G.eraLeft = 5; G.eraNext = 'chaos';
+  G.shield = false; G.genForecast = 0; G.genShelter = 0; G.keepBonus = 0;
+  G.heritage = {forecast:0, shelter:0, pop:0};
+  G.lastEventYear = 0; G.over = null; G.log = [];
+  $('evVeil').classList.remove('on');
+  $('endVeil').classList.remove('on');
+  makeForecast();
+  var tc = document.getElementById('techCap');
+  if(tc) tc.textContent = '科技 / ' + CFG.techGoal;
+}
+
+function init(){
+  resetAll();
+  log('文明第 972 号 · 恒纪元已持续 5 年');
+  log('轨道计算没有收敛，三颗太阳依旧无规律');
+  render();
+}
+init();
+
+/* 调试接口 */
+window.TRISOLARIS = {
+  G:G,
+  CFG:CFG,
+  step:step,
+  reset:resetAll,
+  setEra:function(e,left){ G.era = e; G.eraLeft = left || 3; render(); },
+  setNext:function(e){ G.eraNext = e; },
+  forceEvent:function(){ showEvent(EVENTS[0]); },
+  kill:function(){ G.pop = 0; checkEnd(); }
+};
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
